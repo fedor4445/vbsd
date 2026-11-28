@@ -1,0 +1,5 @@
+# /etc/pf.conf
+set skip on lo0
+scrub in all
+block in all
+pass out all keep state

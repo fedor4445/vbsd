@@ -1,0 +1,4 @@
+Why: Manage the DHCP server's subnets, address pools, gateway and DNS handed to clients, with a check by the server's own tester before every change.
+Needs: Kea DHCPv4 (the kea package).
+Adds: the programs vbsd-dhcp and vbsd-dhcp-admin, a sudoers file for your account, a backup folder under /var/db/vbsd-dhcp. Only after you press S does it move your subnet list into a file it owns (subnets.json) next to the Kea config.
+Removing: leaves Kea and its config working; press E first to hand the subnet list back into the main config file.

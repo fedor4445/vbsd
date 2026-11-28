@@ -1,0 +1,28 @@
+vbsd-net  |  router.example  |  5 interfaces
+Interface    Role     IPv4                     IPv6                           Link        Note
+vtnet0                dhcp (192.0.2.50/24)     slaac                          up
+wg1                   10.78.0.1/24             -                              -
+wg2          Office   10.78.0.1/24             -                              -
+epair0a               -                        -                              down        not in rc.conf
+epair0b               -                        -                              down        not in rc.conf
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+undone: the old configuration is back
+j/k move  Enter detail  e edit  v add vlan  d remove vlan  g routes  f first setup  r reload  ? help  q quit

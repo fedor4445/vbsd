@@ -1,0 +1,17 @@
+#!/bin/sh
+# A stand-in `ssh` for the handbook's captures of a prepared example router. The real program runs;
+# when it asks the router for something (the gate's `sudo -n .../vbsd-X-admin VERB` or `session`), the
+# answer is read from a file named after the verb in $FIXTURE. Anything that would change the router is
+# refused: this router does not exist.
+for last; do :; done
+verb=${last##* }
+case "$verb" in
+    session) cat "$FIXTURE/session" 2>/dev/null; exit 0 ;;
+esac
+if [ -f "$FIXTURE/$verb" ]; then cat "$FIXTURE/$verb"; exit 0; fi
+case "$verb" in
+    apply | restore | confirm | guard-clear) echo "this is a prepared example router: nothing is changed" >&2; exit 1 ;;
+esac
+# a verb with arguments (apply SHA, confirm ID): refuse the same way
+case "$last" in *apply* | *confirm*) echo "this is a prepared example router: nothing is changed" >&2; exit 1 ;; esac
+exit 2

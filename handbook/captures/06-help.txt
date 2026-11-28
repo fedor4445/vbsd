@@ -1,0 +1,26 @@
+vbsd-net  |  router.example  |  4 interfaces
+Interface    Role     IPv4                     IPv6                           Link        Note
+igb0         WAN      dhcp (203.0.113.10/24)   slaac (2001:db8:ff::10/64)     up
+igb1         LAN      192.0.2.1/24             2001:db8:1::1/64               up          your connection
+igb1.20      IoT     ┌ Keys ──────────────────────────────────────────────────────────────────────┐
+igb2                 │j / k, arrows   move up and down                                            │.conf
+                     │Home / End      first / last row                                            │
+                     │Enter           details of the highlighted interface                        │
+                     │e               edit it: role, IPv4, IPv6 (needs the helper)                │
+                     │a               advanced: hardware offloads of the card (checksum, tso, lro)│
+                     │A               settings of the whole box: IPv6 picture, address preference,│
+                     │ARP log                                                                     │
+                     │v               add a VLAN on it                                            │
+                     │d               remove the highlighted VLAN                                 │
+                     │g               default gateways and forwarding                             │
+                     │f               first setup: walk every interface, then routes              │
+                     │r               read everything again                                       │
+                     │?               this help                                                   │
+                     │q  quit (closes a popup first)                                              │
+                     │                                                                            │
+                     │Esc closes this help.                                                       │
+                     └────────────────────────────────────────────────────────────────────────────┘
+
+
+j/k move  Enter detail  e edit  a advanced  A box settings  v add vlan  d remove vlan  g routes  f first setup  r reload
+ ? help  q quit

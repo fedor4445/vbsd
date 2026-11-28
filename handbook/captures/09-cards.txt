@@ -1,0 +1,8 @@
+Cards Suricata captures on   Suricata is running
+The list is kept in: suricata_interface in /etc/rc.conf (the start script gives each word to Suricata as --pcap=CARD)
+
+[x] vtnet0     VirtIO Networking Adapter      10 Gb/s full-duplex WAN  carries VLANs (switch it off)
+[x] epair0a    virtual interface              10 Gb/s full-duplex
+[ ] vtnet0.99  VLAN                           10 Gb/s full-duplex
+
+Space switches the highlighted card. A trunk (a card that carries VLANs) is not offered: capture its VLAN cards.

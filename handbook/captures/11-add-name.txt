@@ -1,0 +1,28 @@
+ vbsd-dns  resolver on router.example
+  1 Overview   2 Local names   3 Upstreams   4 Blocked   5 Who may ask
+zone   home.example          other names are asked as usual
+A      nas.home.example      192.0.2.30  (+ reverse)
+A      printer.home.example  192.0.2.20
+AAAA   nas6.home.example     2001:db8:1::30
+CNAME  files.home.example    nas.home.example
+
+
+
+                        ┌ Add a name ──────────────────────────────────────────────────────────────┐
+                        │> Name          _                                                         │
+                        │    the full name, like nas.home.example                                  │
+                        │  Address                                                                 │
+                        │    an IPv4 or IPv6 address                                               │
+                        │  Reverse name  < yes >                                                   │
+                        │    also answer "which name is this address?"                             │
+                        └──────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+ ! This router has the IPv6 address 2001:db8:1::1, but the resolver listens on IPv4 addresses only, so IPv6 clients cannot a
+
+ Tab next  Shift-Tab back  Space change a choice  Enter continue  Esc cancel

@@ -1,0 +1,18 @@
+# vbsd-dns: written by vbsd-dns; edit it with the tool (or remove this file to leave)
+server:
+	interface: 192.0.2.1
+	interface: 198.51.100.1
+	access-control: 192.0.2.0/24 allow
+	access-control: 198.51.100.0/24 allow
+	access-control: 2001:db8:1::/64 allow
+	local-zone: "home.example." transparent
+	local-zone: "ads.example." always_nxdomain
+	local-zone: "tracker.example." always_nxdomain
+	local-data: "nas.home.example. IN A 192.0.2.30"
+	local-data-ptr: "192.0.2.30 nas.home.example."
+	local-data: "printer.home.example. IN A 192.0.2.20"
+	local-data: "nas6.home.example. IN AAAA 2001:db8:1::30"
+	local-data: "files.home.example. IN CNAME nas.home.example."
+forward-zone:
+	name: "corp.example."
+	forward-addr: 192.0.2.53

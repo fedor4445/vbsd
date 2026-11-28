@@ -1,0 +1,28 @@
+ vbsd-dns  resolver on router.example
+  1 Overview   2 Local names   3 Upstreams   4 Blocked   5 Who may ask
+ The resolver
+   running, Unbound 1.25.1
+   up 1 day 2 hours
+   18423 questions since it started, 67% answered from the cache
+
+ Settings written by vbsd-dns
+   4 names, 1 zone, 2 blocked, 1 upstream, 3 rules
+   listens on 192.0.2.1, 198.51.100.1
+
+ Set by the system (not changed here)
+   everything is sent to 203.0.113.53
+
+ Worth a look
+   ! This router has the IPv6 address 2001:db8:1::1, but the resolver listens on IPv4 addresses only, so IPv6 clients cannot
+ask it. Add 2001:db8:1::1 in "Who may ask" (listen on an address).
+
+
+
+
+
+
+
+
+
+
+ j/k move  Tab section  f empty the cache  u undo  ? help  q quit

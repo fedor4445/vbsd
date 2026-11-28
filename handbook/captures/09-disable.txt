@@ -1,0 +1,30 @@
+Confirm change
+Disable rule 2500000?
+ET COMPROMISED Known Compromised or Hostile Host Traffic group 1
+
+This adds the sid to disable.conf, rebuilds the rules and reloads Suricata live.
+The rebuild can take a couple of minutes. Suricata keeps watching with the old rules until the reload.
+A backup is made first. If the check or the reload fails, the previous files are put back.
+
+Press y to confirm, Esc to cancel.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1,116 rules, 460 disabled  y confirm   Esc cancel

@@ -1,0 +1,12 @@
+== status
+version: 1.25.1
+verbosity: 1
+threads: 1
+modules: 2 [ validator iterator ]
+uptime: 93784 seconds
+unbound (pid 1105) is running...
+== stats
+total.num.queries=18423
+total.num.cachehits=12290
+total.num.cachemiss=6133
+time.up=93784.51

@@ -1,0 +1,28 @@
+vbsd-net  |  router.example  |  5 interfaces
+Interface    Role     IPv4                     IPv6                           Link        Note
+epair0a      Lab      -                        -                              down
+vtnet0                dhcp (192.0.2.50/24)     slaac                          up
+wg1                   10.78.0.1/24             -                              -
+wg2          Office   10.78.0.1/24             -                              -
+epair0b               -                        -                              down        not in rc.conf
+
+
+
+              ┌ Keep this change? ───────────────────────────────────────────────────────────────────────────┐
+              │The router now has the new settings.                                                          │
+              │                                                                                              │
+              │Keep this change?                                                                             │
+              │  [y] keep it     [n] undo it now                                                             │
+              │                                                                                              │
+              │If you do nothing, or the connection is lost, the router rolls back by itself in 56 s.        │
+              └──────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+applied: waiting for your confirmation
+j/k move  Enter detail  e edit  v add vlan  d remove vlan  g routes  f first setup  r reload  ? help  q quit

@@ -1,0 +1,7 @@
+--apps
+vbsd-fw
+--ref
+v1
+--dry-run
+--account
+admin

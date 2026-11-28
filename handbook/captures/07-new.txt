@@ -1,0 +1,28 @@
+vbsd-fw  |  router.example  |  pf: running, enabled at boot  |  your session arrives on igb1
+nat: not placed in pf.conf yet (press p)
+rdr: not placed in pf.conf yet (press p)
+filter: not placed in pf.conf yet (press p)
+Block    Rule                                                                              Note
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+j/k move  Enter detail  Tab card  a add  x remove  K/J move rule  p place a block  T test a packet  X drop states  w pf.conf
+ s loaded rules  r reload  ? help  q quit

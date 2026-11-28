@@ -1,0 +1,30 @@
+Categories                Rules  All  2 of 1,116  [all rules]  search: spamhaus
+All                     2 2400000   on  ET DROP Spamhaus DROP Listed Traffic Inbound group 1
+DROP                    2 2400001   on  ET DROP Spamhaus DROP Listed Traffic Inbound group 2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1,116 rules, 460 disabled  / search   s state   c clear   d disable   e enable   Enter rule   1 alerts   3 sources

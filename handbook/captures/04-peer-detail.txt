@@ -1,0 +1,28 @@
+vbsd-vpn  |  local  |  wg0 Phones  |  your session arrives on vtnet0
+Name           Key          Addresses                    Handshake      Transfer               State
+Phone          KqSQpFm1...  10.77.0.2/32, fd00:77::2/128 never          0 B in, 296 B out      enabled
+
+
+
+
+            ┌ Peer ────────────────────────────────────────────────────────────────────────────────────────────┐
+            │Phone                                                                                             │
+            │Public key: KqSQpFm1OArAoy0w3Bzu73g7bi+zVyq78vCFtr8umko=                                          │
+            │Allowed addresses: 10.77.0.2/32, fd00:77::2/128                                                   │
+            │Endpoint (set): none                                                                              │
+            │Keepalive: every 25 s                                                                             │
+            │Preshared key: no                                                                                 │
+            │State: enabled                                                                                    │
+            │                                                                                                  │
+            │Last handshake: never                                                                             │
+            │Seen at: not yet                                                                                  │
+            │Transfer: 0 B received, 296 B sent                                                                │
+            └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+j/k move  Enter detail  a add peer  e edit  d disable/enable  x remove  c client config  w config  s status  Esc back  ?
+help

@@ -1,0 +1,30 @@
+Categories                Rules  All  1,116 of 1,116  [all rules]
+All                  1116 2000499   on  ET ATTACK_RESPONSE FTP inaccessible directory access COM1
+MALWARE               474 2000581   on  ET ADWARE_PUP Shop At Home Select.com Install Download
+WEB_SPECIFIC_APPS     133 2000919   OFF ET ADWARE_PUP WhenUClick.com WhenUSave Data Retrieval (Searchdb)
+EXPLOIT_KIT            88 2001046   on  ET MALWARE UPX compressed file download possible malware
+DYN_DNS                85 2001188   on  ET P2P Soulseek
+INFO                   72 2001238   on  ET WEB_SPECIFIC_APPS Possible Xedus Webserver Directory Traversal Attempt
+PHISHING               56 2001467   on  ET ADWARE_PUP Xpire.info Multiple Spyware Installs (5)
+EXPLOIT                36 2001481   on  ET ADWARE_PUP MediaTickets Spyware Install
+MOBILE_MALWARE         23 2001597   on  ET REMOTE_ACCESS Netop Remote Control Usage
+ADWARE_PUP             19 2002044   OFF ET ADWARE_PUP OutBlaze.com Spyware Activity
+HUNTING                18 2002333   on  ET INFO Google IM traffic friend invited
+ATTACK_RESPONSE        16 2002752   on  ET INFO Reserved Internal IP Traffic
+TOR                    14 2002777   OFF ET WEB_SERVER Light Weight Calendar 'date' Arbitrary Remote Code Execution
+WEB_SERVER             11 2002783   on  ET EXPLOIT Java runtime.exec() call
+RETIRED                 9 2002926   on  ET SNMP Cisco Non-Trap PDU request on SNMPv1 random port
+WEB_CLIENT              9 2003012   OFF ET INFO TLS/SSL Server Certificate Exchange on Unusual Port
+ACTIVEX                 8 2003208   OFF ET MALWARE IRC pBot PHP Bot Commands
+CINS                    5 2003347   on  ET ADWARE_PUP Gamehouse.com User-Agent (GAMEHOUSE.NET.URL)
+CURRENT_EVENTS          5 2003377   on  ET ADWARE_PUP Spy-Not.com Spyware Updating
+TA_ABUSED_SERVICES      5 2003514   on  ET ACTIVEX Possible Microsoft Internet Explorer ADODB.Redcordset Double Free Memory
+USER_AGENTS             5 2003549   on  ET MALWARE Bandook v1.2 Initial Connection and Report
+DNS                     3 2003550   OFF ET MALWARE Bandook v1.2 Get Processes
+COINMINER               2 2003766   on  ET WEB_SPECIFIC_APPS WF-Links (wflinks) SQL Injection Attempt -- viewcat.php cid INS
+DROP                    2 2003787   on  ET WEB_SPECIFIC_APPS pnFlashGames SQL Injection Attempt -- index.php cid UPDATE
+FILE_SHARING            2 2003811   OFF ET WEB_SPECIFIC_APPS phpHoo3 SQL Injection Attempt -- admin.php ADMIN_PASS SELECT
+GAMES                   2 2003831   on  ET WEB_SPECIFIC_APPS ResManager SQL Injection Attempt -- edit_day.php id_reserv INSE
+P2P                     2 2003902   on  ET WEB_SPECIFIC_APPS Apache Tomcat XSS Attempt -- implicit-objects.jsp
+SCADA                   2 2004042   on  ET WEB_SPECIFIC_APPS PHPEcho CMS SQL Injection Attempt -- gallery.php id UNION SELEC
+1,116 rules, 460 disabled  / search   s state   c clear   d disable   e enable   Enter rule   1 alerts   3 sources

@@ -1,0 +1,30 @@
+Rule
+alert ip [203.0.113.38,198.51.100.56,203.0.113.48,203.0.113.3,198.51.100.56,198.51.100.3] any -> $HOME_NET any (msg:"ET COMP
+ROMISED Known Compromised or Hostile Host Traffic group 1"; reference:url,danger.rulez.sk/projects/bruteforceblocker/blist.p
+hp; threshold: type limit, track by_src, seconds 60, count 1; classtype:misc-attack; sid:2500000; rev:7804; metadata:affecte
+d_product Any, attack_target Any, deployment Perimeter, tag COMPROMISED, signature_severity Major, created_at 2011_04_28, up
+dated_at 2026_11_13;)
+
+Rule text is from this router's own rule set (the merged file Suricata loads).
+State on this router: enabled.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+46 shown  Esc back   d disable rule   s silence src   S silence dest

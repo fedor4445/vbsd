@@ -1,0 +1,28 @@
+vbsd-vpn  |  router.example  |  wg0 Phones
+Name           Key          Addresses                    Handshake      Transfer               State
+Phone          KqSQpFm1...  10.77.0.2/32, fd00:77::2/128 never          0 B in, 888 B out      enabled
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+j/k move  Enter detail  a add peer  e edit  d disable/enable  x remove  c client config  w config  s status  Esc back  ?
+help

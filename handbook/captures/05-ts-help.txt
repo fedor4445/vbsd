@@ -1,0 +1,28 @@
+vbsd-vpn  |  local  |  Tailscale  |  your session arrives on vtnet0
+Tailscale: needs a login, this router is router
+
+Device                   State     Role                 Addresses
+
+
+
+
+
+        ┌ Keys ────────────────────────────────────────────────────────────────────────────────────────────────────┐
+        │j/k move through the devices      r read everything again                                                 │
+        │e turn the service on             x turn it off                                                           │
+        │l log in (web page or auth key)   p change a setting                                                      │
+        │u connect                         d disconnect                                                            │
+        │t or Esc back to the tunnels      q back to the tunnels                                                   │
+        │                                                                                                          │
+        │Every change shows exactly what it will do first.                                                         │
+        │An auth key is typed hidden and sent to the router only once.                                             │
+        └──────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+not done: service tailscaled failed: tailscaled already running? (pid=19004).
+j/k move  e service on  x service off  l log in  p settings  u connect  d disconnect  r reload  t tunnels  ? help

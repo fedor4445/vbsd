@@ -1,0 +1,4 @@
+Why: Set interface roles, addresses and routes without editing /etc/rc.conf by hand, with a preview before every change and an undo.
+Needs: nothing beyond the base system (and sudo or doas).
+Adds: the programs vbsd-net and vbsd-net-admin, a sudoers file for your account, a backup folder under /var/db/vbsd-net. rc.conf changes only through the tool, after a preview.
+Removing: leaves /etc/rc.conf exactly as it is; the router keeps working.

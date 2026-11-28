@@ -1,0 +1,9 @@
+address,hwaddr,client_id,valid_lifetime,expire,subnet_id,fqdn_fwd,fqdn_rev,hostname,state,user_context,pool_id
+192.0.2.20,aa:bb:cc:01:00:20,,3600,9999999999,1,0,0,printer,0,,0
+192.0.2.30,aa:bb:cc:01:00:30,,3600,9999999999,1,0,0,nas,0,,0
+192.0.2.110,aa:bb:cc:01:00:60,,3600,9999999999,1,0,0,projector,0,,0
+192.0.2.101,aa:bb:cc:01:00:51,,3600,9999999999,1,0,0,alices-laptop,0,,0
+192.0.2.102,aa:bb:cc:01:00:52,,3600,9999999999,1,0,0,pixel-7,0,,0
+192.0.2.103,aa:bb:cc:01:00:53,,3600,9999999999,1,0,0,living-room-tv,0,,0
+198.51.100.40,aa:bb:cc:02:00:40,,3600,9999999999,20,0,0,thermostat,0,,0
+198.51.100.101,aa:bb:cc:02:00:61,,3600,9999999999,20,0,0,camera-front,0,,0

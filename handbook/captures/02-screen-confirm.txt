@@ -1,0 +1,23 @@
+Last step: these will be installed
+Nothing has run yet.
+
+Plan (install):
+  vbsd-net: cargo build --release --locked   (as admin)
+  vbsd-net: sudo sh contrib/freebsd/install.sh admin
+  vbsd-fw: cargo build --release --locked   (as admin)
+  vbsd-fw: sudo sh contrib/freebsd/install.sh admin
+
+The builds run as you. Only each tool's own install step runs as root, through
+sudo; the screen is handed to the commands while they run.
+Cannot run: cargo is not installed (pkg install rust)
+
+
+
+
+
+
+
+
+
+
+n back (this cannot run until the problem above is fixed)

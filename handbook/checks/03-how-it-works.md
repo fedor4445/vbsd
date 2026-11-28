@@ -1,0 +1,20 @@
+# 03 How the tools work
+- [x] captures/03-sudoers: `vbsd-net-admin print-sudoers admin` on the VM, built from current source.
+- [x] Countdown text "Keep this change? [y] keep it [n] undo it now": vbsd-net wizard.rs:336, vbsd-fw wizard.rs:389, vbsd-vpn countdown_lines.
+- [x] guard_seconds default 60, range 10 to 600: config.rs in net, fw, vpn.
+- [x] Lockout needs y twice: READMEs of net, fw (and vpn lockout warning).
+- [x] Timer limit (power cut): READMEs.
+- [x] devices: checks (kea-dhcp4 -t, live config check) and undo, no timer ("A remote change has no rollback timer"): README.
+- [x] ids: failed load rolled back: README line "a failed load is rolled back" (re-verify in chapter 8).
+- [x] Read-only footer `read-only:`: present in ui/app of all five tools.
+- [x] Gate authorized_keys line: vbsd-net contrib README.txt line 46.
+- [x] Jails: net, fw, vpn, devices have --jail; ids none; shared-stack refused for net, fw, vpn (READMEs).
+- [x] Preview cancel with Esc: net wizard.rs:464, fw wizard.rs:469, vpn key_wizard.
+- [x] State dirs: change.rs in net, fw, vpn, devices; ids admin.rs.
+- [x] Timer arming differs: net and fw arm for every remote change (READMEs), vpn only when the change could cut the session (design doc + live: a peer edit over ssh from 127.0.0.1 showed no countdown). Countdown screen to be captured from vbsd-net (epair role edit, remote mode).
+- [x] 'Keep this change?' screen: captures/03-countdown-1 (real: vbsd-net in remote mode through a restricted key and the gate on the VM, an epair role edit, countdown 56 s, then n: captures/03-countdown). tools/net-env.sh sets the key up and removes it.
+- [x] One local account may run every installed helper; remote account/key per tool: sudoers renders per tool (print-sudoers), gate per tool; `--apps` picks tools (02-installing table, vbsd-install --list/--apps). No per-tool local accounts by decision 2026-11-17.
+- [x] 2026-11-22: net and fw arm the timer on every ssh session, even from an address no card lists: `Model.in_ssh` in net and fw (tests `a_session_on_an_address_no_card_lists_still_gets_the_guard`); live on the VM with a made-up SSH_CONNECTION: countdown shown, change rolled back.
+- [x] 2026-11-22: the countdown counts the seconds the helper reports as left (apply reply `ok SHA guard ID DEADLINE LEFT`): net admin.rs/transport.rs; live: 20 s guard with a 13 s apply replied `... 7`; an unconfirmed 10 s guard returned left=0 and rc.conf came back byte-identical.
+- [x] 2026-11-22: `restore` stands the guard down only after a successful restore: admin.rs in net, fw, vpn (tests).
+- [ ] Real link-local ssh (fe80::) not tested: the VM bridge has no IPv6.

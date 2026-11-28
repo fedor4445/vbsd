@@ -1,0 +1,14 @@
+usage: sh vbsd-install [options]
+  --all               install every tool
+  --apps LIST         comma separated: net,fw,vpn,dhcp,dns,devices,ids
+  --account NAME      the unix account that will run the tools (default: you)
+  --jail NAME         also set the tools up for this vnet jail (repeatable; not for ids)
+  --from DIR          take the sources from DIR/vbsd-net, DIR/vbsd-fw, ... (a clone of the
+                      repository) instead of fetching
+  --ref REF           a tag or branch to fetch (default: the default branch)
+  --uninstall         remove the chosen tools instead (needs the sources kept in the work folder)
+  --ask               ask which tools even when options are given
+  --dry-run           show what would run and stop
+  --yes               do not ask for the final go-ahead
+  --list              list the tools and exit
+vbsd-install: unknown option: --bogus

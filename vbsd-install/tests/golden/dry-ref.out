@@ -1,0 +1,7 @@
+
+Plan (install):
+  fetch https://github.com/fedor4445/vbsd (v1) into /home/admin/.cache/vbsd-install/src/vbsd
+  vbsd-fw: cargo build --release --locked   (as admin)
+  vbsd-fw: sudo sh contrib/freebsd/install.sh admin
+
+dry run: nothing was done

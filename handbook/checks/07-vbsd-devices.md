@@ -1,0 +1,15 @@
+# 07 vbsd-devices
+- [x] Screens: tools/devices-captures.sh (the REAL current vbsd-devices reading tools/fixtures/devices, devices-new made by make-devices.py via tools/fake-ssh; nothing applied). The chapter says so.
+- [x] What it reads (Kea config + includes, leases, neighbour table), How column meanings: README + captures.
+- [x] Keys incl. S and E: README; footer/help capture (S/E are not in the footer).
+- [x] Setup screen text (what happens, comments lost, backup, undo, d shows the exact change): capture 08-setup.
+- [x] Pin/add/change/remove previews and symbols (+, ~, -): captures.
+- [x] Tab in the MAC field: wizard.rs.
+- [x] Names: none/adguard, domain, [labels], DNS failure undoes Kea: README.
+- [x] Remote: no rollback timer: README; --status line: README.
+- [x] Eject then uninstall; uninstall refuses with include lines present: README.
+- [ ] Not run for this chapter: an actual apply (the fixtures refuse); live-verified earlier on the VM per README/findings.
+- [x] 2026-11-22: FQDN and Description columns, `/` filter in both, detail popup lines: captures 08-list, 08-detail; devices.rs/ui.rs/model.rs tests. FQDN = name + domain (names = none makes no DNS record: stated in the chapter).
+- [x] 2026-11-22: description step in add/pin/change (Kea user-context comment, other keys kept, emptied comment removed): wizard.rs tests, captures 08-pin-description/-preview, 08-add-preview, 08-change-preview.
+- [x] 2026-11-22: wake (`w`): capture 08-wake; live on the VM: tcpdump showed the broadcast frame and the 102 bytes; refusals (no address in subnet, unknown subnet, bad MAC); restricted-account sudoers test (exact shapes only; the colons are escaped as `\:` in the sudoers pattern and this was needed to be checked live); TUI popup and send. Not run: a real device waking; wake over ssh end to end (tests: transport.rs, gate.rs, jail.rs).
+- [ ] The popup says "the tool cannot tell whether the device wakes": a statement about the tool, no check possible.

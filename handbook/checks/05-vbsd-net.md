@@ -1,0 +1,22 @@
+# 05 vbsd-net
+- [x] Screens: tools/net-captures.sh (the REAL current vbsd-net reading the prepared router tools/fixtures/net via tools/fake-ssh; nothing applied). The chapter says so. The countdown/undo is the real VM capture in chapter 3.
+- [x] Keys: footer + help capture (06-help).
+- [x] First setup: summary, role prefill + reason, proposals rules: nics.rs tests; captures 06-first-*.
+- [x] Lockout preview and second y: captures 06-edit-lockout; wizard tests.
+- [x] VLAN add/remove previews: captures 06-vlan-preview; verified `d` preview by running it (lists vlans_, ifconfig_ lines).
+- [x] Gateways via route, forwarding via sysctl + rc.conf variables: README + change.rs.
+- [x] autodetect_seconds, new card marker: config.rs, app.rs tests.
+- [x] DHCP lease restart after netif restart: change.rs (found live; findings).
+- [x] Uninstall leaves rc.conf; refuses while a timer waits: README.
+- [ ] `vbsd-net-admin restore` by hand on a console: helper verb exists; not run for this chapter.
+- [x] 2026-11-22: restore keeps later changes made by hand or another tool and reverts only the touched variables (backup `#after=SHA`, sysrc): change.rs tests; not run live.
+- [x] 2026-11-22: an undone or failed apply leaves no backup (`drop_backup`): change.rs tests; live: guard expiry removed it.
+- [ ] Open, not in the book as limits: `#after` write failure ignored; rc.conf over 1 MiB gives a stale sha.
+- [x] 2026-11-22: Advanced screen (a): captures/06-advanced and 06-advanced-preview (real vbsd-net on tools/fixtures/net, which now has options= and capabilities= lines); live on the VM virtio card: apply with `DHCP -rxcsum -rxcsum6 -txcsum -txcsum6 -tso -lro` kept the address and the ssh session, guard expiry and `restore` put the flags back on, a restore did not switch on flags that were off before, the TUI countdown `n` undid it.
+- [x] 2026-11-22: `-rxcsum` alone leaves RXCSUM_IPV6 on (live: ifconfig on the virtio card), so both words are written: change.rs offload tests.
+- [x] 2026-11-22: setting a flag back to "driver decides" switches nothing on; undo enables only flags that were on (`#on=` in the backup's -names file): change.rs tests; live both cases.
+- [x] 2026-11-22: epair keeps rxcsum on, so the apply is refused and rolled back with "still has rxcsum on": live.
+- [ ] A real card driver has not had its offloads changed.
+- [x] 2026-11-22: Whole-box screen (A): captures/06-global and 06-global-preview (tools/fixtures/net/show-arp-log added); live on the VM: `arp-log off` wrote the marked block and set the three sysctls, `arp-log on` removed it and /etc/sysctl.conf was byte-identical (mode and owner kept), `show-arp-log` reads back; apply of `ip6addrctl_policy=ipv4_prefer` through the guard, `ip6addrctl` shows the changed table, `restore` put rc.conf back identical.
+- [x] 2026-11-22: the IPv6 picture only shows what vbsd-net knows (no cross-tool read, by decision: tools do not read each other's files): wizard.rs start_global.
+- [ ] A mismatch between net's IPv6 forwarding and fw's IPv6 policy is not detected (needs a cross-tool read; not built).

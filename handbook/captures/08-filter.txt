@@ -1,0 +1,28 @@
+vbsd-devices  |  all subnets  |  1 of 10 devices  |  filter: tv
+Name             FQDN                   IP                      MAC                How       Seen    Description
+living-room-tv   living-room-tv.lan     192.0.2.103             aa:bb:cc:01:00:53  lease     now
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/tv_   (Enter keeps the filter, Esc cancels)

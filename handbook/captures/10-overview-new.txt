@@ -1,0 +1,28 @@
+ vbsd-dhcp  DHCP server on router.example
+  1 Overview   2 Subnets   3 Listening
+ Kea DHCPv4
+   listens on igb1
+   subnets: written in your Kea config (press S to let vbsd-dhcp manage them)
+
+ Subnets
+   192.0.2.0/24       3 of 100 addresses in use (3%)
+   198.51.100.0/24    1 of 100 addresses in use (1%)
+
+ Worth a look
+   ! Your subnets are written inside the Kea config. Press S so that vbsd-dhcp can manage them (it shows the change first
+and keeps a backup).
+   ! Subnet 20 (198.51.100.0/24): igb1.20 has an address in it but Kea does not listen on igb1.20. Add it in "Listening".
+
+
+
+
+
+
+
+
+
+
+
+
+
+ j/k move  Tab section  S set up  u undo  ? help  q quit

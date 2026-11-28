@@ -1,0 +1,26 @@
+vbsd-net  |  router.example  |  4 interfaces
+Interface    Role     IPv4                     IPv6                           Link        Note
+igb0         WAN      dhcp (203.0.113.10/24)   slaac (2001:db8:ff::10/64)     up
+igb1         LAN      192.0.2.1/24             2001:db8:1::1/64               up          your connection
+igb1.20      IoT      198.51.100.1/24          -                              up
+igb2                  -                        -                              no carrier  not in rc.conf
+            ┌ Advanced: offloads of igb0 ──────────────────────────────────────────────────────────────────┐
+            │Hardware offloads of igb0: leave each to the driver, or switch it off.                        │
+            │                                                                                              │
+            │     offload                         offered   on now   setting                               │
+            │ [1] checksum on receive             yes       yes      driver decides                        │
+            │ [2] checksum on send                yes       yes      driver decides                        │
+            │ [3] TCP segmentation (tso)          yes       yes      driver decides                        │
+            │ [4] large receive (lro)             yes       yes      driver decides                        │
+            │                                                                                              │
+            │Keys 1 to 4 switch one over; Enter shows what will change.                                    │
+            │A box that forwards usually does best with tso and lro off.                                   │
+            │                                                                                              │
+            │Esc cancels                                                                                   │
+            └──────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+j/k move  Enter detail  e edit  a advanced  A box settings  v add vlan  d remove vlan  g routes  f first setup  r reload
+ ? help  q quit

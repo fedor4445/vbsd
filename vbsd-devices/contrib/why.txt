@@ -1,0 +1,4 @@
+Why: Keep a list of the devices on your networks: DHCP reservations and local names, in one place.
+Needs: Kea DHCPv4; optionally a local DNS server that accepts the names.
+Adds: the programs vbsd-devices and vbsd-devices-admin, a sudoers file for your account, a backup folder under /var/db/vbsd-devices. Only after you confirm a one-time setup, it adds one include line per subnet to your Kea config, pointing at reservation files it owns.
+Removing: leaves the reservation files and Kea working; press E first to put the reservations back inline in the Kea config.

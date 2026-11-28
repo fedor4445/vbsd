@@ -1,0 +1,4 @@
+Why: Control the DNS resolver on the router: who may ask, upstream servers, local names and blocked domains.
+Needs: the base system's local_unbound.
+Adds: the programs vbsd-dns and vbsd-dns-admin, a sudoers file for your account, a backup folder under /var/db/vbsd-dns, and one resolver drop-in file, /var/unbound/conf.d/vbsd-dns.conf.
+Removing: the drop-in file stays and the resolver keeps working; you can delete the file by hand to go back.

@@ -1,0 +1,28 @@
+ vbsd-dhcp  DHCP server on router.example
+  1 Overview  ┌ Save this? ──────────────────────────────────────────────────────────────────────────────────┐
+ Kea DHCPv4   │Set up vbsd-dhcp: this is what changes in the file.                                           │
+   listens on │                                                                                              │
+   subnets: wr│+   "subnet4": <?include "/usr/local/etc/kea/subnets.json"?>                                  │
+              │-   "subnet4": [                                                                              │
+ Subnets      │-     { "id": 1, "subnet": "192.0.2.0/24",                                                    │
+   192.0.2.0/2│-       "pools": [ { "pool": "192.0.2.100 - 192.0.2.199" } ],                                 │
+   198.51.100.│-       "option-data": [ { "name": "routers", "data": "192.0.2.1" }, { "name":                │
+              │"domain-name-servers", "data": "192.0.2.1" } ],                                               │
+ Worth a look │-       "reservations": [ { "hw-address": "aa:bb:cc:01:00:20", "ip-address": "192.0.2.20",    │
+   ! Your subn│"hostname": "printer" } ] },                                                                  │hange first
+and keeps a ba│-     { "id": 20, "subnet": "198.51.100.0/24",                                                │
+   ! Subnet 20│-       "pools": [ { "pool": "198.51.100.100 - 198.51.100.199" } ],                           │Listening".
+              │-       "option-data": [ { "name": "routers", "data": "198.51.100.1" }, { "name":             │
+              │"domain-name-servers", "data": "198.51.100.1" } ] }                                           │
+              │- ]                                                                                           │
+              │                                                                                              │
+              │The 2 subnet(s) move into /usr/local/etc/kea/subnets.json (a file vbsd-dhcp owns); the config │
+              │keeps one include line in their place.                                                        │
+              │                                                                                              │
+              │Comments written inside the subnet list are lost (they are not data); everything outside it   │
+              │stays byte for byte. A backup is kept.                                                        │
+              │                                                                                              │
+              │Reservations (inline, or vbsd-devices' files) move with their subnet and are not changed.     │
+              │                                                                                              │
+              └──────────────────────────────────────────────────────────────────────────────────────────────┘
+ y save  n cancel  j/k scroll

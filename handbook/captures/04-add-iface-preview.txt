@@ -1,0 +1,28 @@
+vbsd-vpn  |  local  |  2 interfaces, 0 of 0 peers enabled  |  your session arrives on vtnet0
+Interface  For            Address                              Port   Peers   State
+wg1                                                                   0/0     down, read-only
+wg2        Office           10.78.0.1/24                         51821  0/0     up, read-only
+
+       ┌ Add a tunnel interface ────────────────────────────────────────────────────────────────────────────────────┐
+       │wg0 will change like this:                                                                                  │
+       │                                                                                                            │
+       │/usr/local/etc/vbsd-vpn/wg0.conf  (keys are never shown)                                                    │
+       │  + # vbsd-vpn: managed by vbsd-vpn; edit it with that tool, hand edits make it read-only there             │
+       │  + [Interface]                                                                                             │
+       │  + PrivateKey = (hidden)                                                                                   │
+       │  + ListenPort = 51820                                                                                      │
+       │/etc/start_if.wg0  is written (loads the config at boot)                                                    │
+       │rc.conf: cloned_interfaces gets wg0                                                                         │
+       │rc.conf: ifconfig_wg0="inet 10.77.0.1/24"                                                                   │
+       │rc.conf: ifconfig_wg0_ipv6="inet6 fd00:77::1/64"                                                            │
+       │rc.conf: ifconfig_wg0_descr="Phones"                                                                        │
+       │now: wg0 is created and a new key pair is made on the router (the private key never leaves it)              │
+       │                                                                                                            │
+       │[y] apply     [n] cancel                                                                                    │
+       └────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+wg1 is read-only: it is up but has no vbsd-vpn config file, so it was not set up here.
+
+j/k move  Enter peers  i info  a add interface  e address  x remove  w config  s status  r reload  ? help  q quit

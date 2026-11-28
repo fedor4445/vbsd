@@ -1,0 +1,28 @@
+vbsd-devices  |  all subnets  |  10 of 10 devices
+┌ Tidy-up ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│the reservation aa:bb:cc:01:00:60 -> 192.0.2.110 is inside the dynamic pool, so DHCP may hand that address to another     │
+│device first                                                                                                              │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+│                                                                                                                          │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+j/k move  / filter  Tab subnet  Enter detail  a add  p pin  e change  d remove  w wake  t tidy  r reload  ? help  q quit

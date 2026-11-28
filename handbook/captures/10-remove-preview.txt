@@ -1,0 +1,28 @@
+ vbsd-dhcp  DHCP server on router.example
+  1 Overview   2 Subnets   3 Listening
+1   192.0.2.0/┌ Save this? ──────────────────────────────────────────────────────────────────────────────────┐
+20  198.51.100│Remove subnet 20 (198.51.100.0/24): this is what changes in the file.                         │
+              │                                                                                              │
+              │-     },                                                                                      │
+              │-     {                                                                                       │
+              │-         "id": 20,                                                                           │
+              │-         "subnet": "198.51.100.0/24",                                                        │
+              │-         "pools": [                                                                          │
+              │-             { "pool": "198.51.100.100 - 198.51.100.199" }                                   │
+              │-         ],                                                                                  │
+              │-         "option-data": [                                                                    │
+              │-             { "name": "routers", "data": "198.51.100.1" }                                   │
+              │-         ],                                                                                  │
+              │-         "reservations": <?include "/usr/local/etc/kea/reservations-20.json"?>               │
+              │                                                                                              │
+              │Reservations of this subnet are not deleted: they stay in their file, unused.                 │
+              │                                                                                              │
+              │! Subnet 1: 1 reserved address(es) are inside a pool (for example 192.0.2.110); Kea may hand a│
+              │reserved address to another device. Keep reservations outside the pools.                      │
+              │                                                                                              │
+              │It is checked with Kea's own checker first, backed up, loaded, and put back if Kea refuses it.│
+ ! Subnet 1: 1│y to save, n to cancel.                                                                       │ss to another
+ ! Subnet 20 (└──────────────────────────────────────────────────────────────────────────────────────────────┘stening".
+ ! Subnet 20 (198.51.100.0/24): no DNS server is set, so clients get none from this subnet (unless your Kea config sets one
+
+ y save  n cancel  j/k scroll

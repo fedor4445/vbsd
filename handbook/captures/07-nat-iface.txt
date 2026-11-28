@@ -1,0 +1,28 @@
+vbsd-fw  |  router.example  |  pf: running, enabled at boot  |  your session arrives on igb1
+nat: 1 rule
+rdr: 1 rule
+filter: 3 rules
+Block    Rule                                                                              Note
+nat      NAT 192.0.2.0/24 out through igb0                                                 LAN
+rdr      forward tcp 8080 on igb0 to 192.0.2.10:80                                         web
+filter   allow the forwarded tcp 80 to 192.0.2.10 in on igb0                               web
+filter   block in on igb2 (IPv4)
+filter   allow ssh in on igb1 (IPv4)                                                       ssh
+       ┌ Add NAT ───────────────────────────────────────────────────────────────────────────────────────────────────┐
+       │Interface the traffic leaves through (the outside one):                                                     │
+       │(proposed: the WAN card (the default route goes out through it); on this router: igb0, igb1, igb2, igb1.20) │
+       │> igb0_                                                                                                     │
+       │                                                                                                            │
+       │Enter accepts, Esc cancels.                                                                                 │
+       │                                                                                                            │
+       └────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+j/k move  Enter detail  Tab card  a add  x remove  K/J move rule  p place a block  T test a packet  X drop states  w pf.conf
+ s loaded rules  r reload  ? help  q quit

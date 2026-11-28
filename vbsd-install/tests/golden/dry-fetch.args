@@ -1,0 +1,5 @@
+--apps
+net,dns
+--dry-run
+--account
+admin

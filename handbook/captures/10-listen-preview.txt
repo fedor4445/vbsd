@@ -1,0 +1,28 @@
+ vbsd-dhcp  DHCP server on router.example
+  1 Overview   2 Subnets   3 Listening
+igb1  192.0.2.1/24
+
+
+
+              ┌ Save this? ──────────────────────────────────────────────────────────────────────────────────┐
+              │Listen on an interface: this is what changes in the file.                                     │
+              │                                                                                              │
+              │+   "interfaces-config": { "interfaces": [ "igb1", "igb1.20" ] },                             │
+              │-   "interfaces-config": { "interfaces": [ "igb1" ] },                                        │
+              │                                                                                              │
+              │! Subnet 1: 1 reserved address(es) are inside a pool (for example 192.0.2.110); Kea may hand a│
+              │reserved address to another device. Keep reservations outside the pools.                      │
+              │                                                                                              │
+              │! Subnet 20 (198.51.100.0/24): no DNS server is set, so clients get none from this subnet     │
+              │(unless your Kea config sets one for every subnet).                                           │
+              │                                                                                              │
+              │It is checked with Kea's own checker first, backed up, loaded, and put back if Kea refuses it.│
+              │y to save, n to cancel.                                                                       │
+              └──────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+ ! Subnet 1: 1 reserved address(es) are inside a pool (for example 192.0.2.110); Kea may hand a reserved address to another
+ ! Subnet 20 (198.51.100.0/24): igb1.20 has an address in it but Kea does not listen on igb1.20. Add it in "Listening".
+ ! Subnet 20 (198.51.100.0/24): no DNS server is set, so clients get none from this subnet (unless your Kea config sets one
+
+ y save  n cancel  j/k scroll

@@ -1,0 +1,182 @@
+# vbsd-devices
+
+A terminal UI for the devices on a vanilla FreeBSD router: see everything on your networks in one
+list, and add, pin, change or remove a device (a Kea DHCP reservation, and optionally a local DNS
+name) through short guided steps, instead of editing config files by hand. Vi-style keys, a preview
+of exactly what will change, and a checked change with an automatic undo.
+
+It is part of vbsd, a FreeBSD router toolkit: small, independent tools for running a plain FreeBSD router without a
+web-GUI layer on top. Each tool edits only its own files and nothing on your router depends
+on it: you can uninstall it and the router keeps working.
+
+**The toolkit.** vbsd-net (interfaces and addresses), vbsd-fw (NAT and pf), vbsd-vpn (WireGuard and Tailscale), vbsd-dhcp (the DHCP server's subnets), vbsd-dns (the DNS resolver), vbsd-devices (reservations and local names), vbsd-ids (Suricata). Each works alone, runs on the router or from another machine over ssh, and can be removed without breaking the router; `vbsd-install` installs any of them.
+
+**How it was made.** It was written with Claude through Claude Code. The author directed and
+tested it but did not write the code by hand.
+
+**Status.** Early. It was written for one home router (Kea 3.2 and AdGuard Home on FreeBSD 15.1).
+See "What it has not been tested on" before you trust it with a router that matters to you.
+
+## What it reads
+
+| Source | What for | How |
+|---|---|---|
+| Kea DHCPv4 config | subnets, pools, reservations | the file itself (comments and `<?include?>` are understood) |
+| Kea lease file | current leases | `vbsd-devices-admin leases` through sudo (the file is root-only) |
+| `arp -an` | everything on the wire, including fixed addresses | no root needed |
+| Names backend | local names | optional, see below |
+
+A device is one row, keyed by its MAC address, with every address it uses. The columns are Name, FQDN
+(the name with `domain` after it, `printer` -> `printer.lan`; a name that already has dots is shown as it is),
+IP, MAC, How, Seen and Description. The description is a note kept with the reservation, in Kea's own
+`user-context` as `"comment"` (any other key of that context is left alone); the add, pin and change jobs ask
+for it last. The `/` filter also looks in the full name and the description.
+
+## Waking a device
+
+`w` on a device (in the list or its detail popup) sends one Wake-on-LAN packet after a confirm. The helper
+verb is `wake SUBNET_ID MAC`: the subnet is Kea's, the helper reads the router's own addresses, picks its
+address inside that subnet, and sends the 102-byte magic packet to the subnet's broadcast address (port 9)
+bound to that address, so it leaves on the right interface and never by the default route. A subnet the
+router has no address in, one without a broadcast address (/31, /32) and a MAC that is not a single device
+are refused. It changes no file, so there is no preview, backup or rollback timer. The tool cannot tell
+whether the device wakes: it must be set up for it (BIOS and network card), and it must still be listed: a
+reservation always is, a lease while it is in Kea's file, a static device only while the router's neighbour
+table has it.
+
+## Names are optional
+
+`names = "none"` (the default) makes no DNS records at all: the name you type is kept as the Kea
+reservation's `hostname`, and every job skips its DNS step. `names = "adguard"` adds a rewrite
+`name.lan -> address` to AdGuard Home (only A records; CNAME and other rewrites are never listed or
+touched). Another DNS server is another small module behind the same interface.
+
+## What changes, and how it is kept safe
+
+vbsd-devices changes exactly two kinds of thing, both through the root helper `vbsd-devices-admin`:
+
+* a file it owns next to your Kea config, `reservations-<subnet-id>.json`, and
+* one include line per subnet in your own Kea config, added once by the **setup** (below).
+
+Every change goes through the same steps. The helper takes a fixed list of verbs, validates its own
+arguments again, and never takes a config from its caller:
+
+1. it waits for any other change in progress (one change at a time), then refuses if the file is not
+   the one the preview was made from (a hash guard);
+2. it checks a scratch copy with Kea's own checker (`kea-dhcp4 -t`), and shows Kea's own reason when
+   the checker refuses (the error line, not the warnings before it);
+3. it keeps a backup (owner-only, in `/var/db/vbsd-devices/backups`);
+4. it installs the new file atomically and reloads Kea;
+5. it checks the live config again and that Kea is still running; if any step fails, the old file goes
+   back.
+
+If Kea is **stopped**, nothing is reloaded: the checked file is saved and the result line says the change
+takes effect when you start Kea. Undo goes through the same checks.
+
+A job that also changes DNS applies Kea first and, if the DNS step fails, undoes Kea and says which
+side failed. The sudoers file lists only the helper's verbs and is generated by the program you
+built (`vbsd-devices-admin print-sudoers ACCOUNT`).
+
+## The setup, and leaving again
+
+The first time, vbsd-devices offers a **setup** (`S`): it moves each subnet's reservations into its own
+files and leaves one include line per subnet in your Kea config. It shows the change first, says
+what is lost (comments inside the moved reservation lists), and keeps a backup. Everything outside
+those places stays byte for byte as it was.
+
+If you also use vbsd-dhcp (which keeps the subnet list in its own file), run this setup **first**: reservations
+that are already in their own files keep working after vbsd-dhcp's setup, but this setup does not edit a
+subnet list that lives in another file (it says so and changes nothing).
+
+To leave, press `E` (**eject**): the reservations go back inline and the include lines go away.
+Then `sudo sh contrib/freebsd/uninstall.sh` removes the programs and the sudoers file. Uninstall
+refuses to run while an include line is still in your Kea config, never deletes the files vbsd-devices
+made or the backups, and never touches Kea.
+
+## Install
+
+You need Rust, `sudo`, and Kea. From the top of the source tree:
+
+```
+cargo build --release
+sudo sh contrib/freebsd/install.sh ACCOUNT
+```
+
+The installer checks everything first, keeps old programs as `*.prev`, and puts the old sudoers file
+back if the combined files stop parsing. Read it before you run it; it is short.
+
+## From another machine
+
+`vbsd-devices --host ROUTER [--user ACCOUNT]` does everything the local mode does: it reads the Kea
+config (with the files it includes), the leases and the neighbour table, and makes changes, all
+through the same root helper on the router, over ssh. The remote account is restricted to a gate
+script (`restrict,from="...",command="/usr/local/libexec/vbsd-devices-gate"`) that passes on only the
+helper's own commands with their exact argument shapes, and sudoers has no wildcard entries.
+`contrib/freebsd/README.txt` has the steps. A remote change has no rollback timer (a reservation
+cannot cut your session; the helper puts the old file back when Kea refuses a new one). AdGuard Home
+is reached directly over HTTP using `adguard_url`, so point it at the router; the last-seen memory
+stays on the machine you run the program on. `host`, `user` and `local` can also be set in the config.
+
+## In a jail
+
+If Kea and AdGuard Home run in a jail, `vbsd-devices --jail NAME` (or `jail = "NAME"` in the config)
+manages them from the host or, with `--host`, from another machine. The root helper runs inside the
+jail: the host never reads or writes under the jail's folder. It works with any jail manager, because
+it only uses `jls` and `jexec`, and nothing changes for a person who does not use it.
+
+```
+sudo sh contrib/freebsd/install.sh ACCOUNT --jail NAME     # the jail must be running
+sudo sh contrib/freebsd/uninstall.sh --jail NAME           # eject first (E), as on the host
+```
+
+`install.sh --jail` streams the helper into the jail through a process inside it, adds the name to
+`/usr/local/etc/vbsd-jails.allow`, and gives sudoers exact entries for that jail only (through
+`vbsd-devices-jail`, a small root-owned script that checks the name, the allowlist and the verb).
+If the jail's `/usr/local` is read-only, the install says so; put the helper in the jail's template and
+write `NAME /path/to/helper` in the allowlist.
+
+## Config
+
+`~/.config/vbsd-devices/config.toml` (a missing file means the defaults). The root helper does not read this file: it works on the
+FreeBSD package locations (`/usr/local/etc/kea/kea-dhcp4.conf`, backups in `/var/db/vbsd-devices/backups`, reload with
+`keactrl reload -s dhcp4`), so `kea_conf` here only needs changing if you read a copy of the config from somewhere else.
+
+```toml
+kea_conf = "/usr/local/etc/kea/kea-dhcp4.conf"
+helper = "/usr/local/sbin/vbsd-devices-admin"
+domain = "lan"                 # added to names: printer -> printer.lan
+names = "none"                 # or "adguard"
+# adguard_url = "http://127.0.0.1:3000"
+# adguard_user = "admin"
+# adguard_password_file = "~/.config/vbsd-devices/adguard.pass"   # one line, mode 0600
+# not_seen_days = 45           # switches on "reserved device not seen for N days"
+# host = "router.example"      # reach the router over ssh instead of running on it
+# user = "devadmin"            # the account on the router (default devadmin)
+[labels]
+10 = "Servers"                 # names for subnet ids
+```
+
+## Keys
+
+`j`/`k` move, `g`/`G` first/last, `/` filter (live; `Enter` keeps it, `Esc` cancels), `Tab` next
+subnet (the header then shows that subnet's address pool), `Enter` details (with the pool too), `a` add, `p` pin a seen device, `e` change, `d` remove, `t` tidy-up
+(problems found in your setup), `S` setup, `E` eject, `r` read again, `?` help, `q` quit.
+
+`vbsd-devices --status` prints one line (`vbsd-devices: 14 seen, 6 reserved, 2 problems`) and `--json` prints
+the same numbers as JSON, for tmux or a shell prompt. It exits 1 if nothing could be read.
+
+## What it has not been tested on
+
+Everything is covered by automated tests (parsers, the change rules, the helper's verbs, the wizards, the scripts), and the
+whole flow (setup, add, pin, change, remove, tidy-up, a failing DNS step, a changed file, no helper, `names = "none"`,
+eject and uninstall) was driven through the real program, on the VM and from another machine through the ssh gate, on a FreeBSD 15.1 test VM with Kea 3.2.1 and AdGuard Home 0.107.79
+(see `docs/findings.md`). It has not been run on a real router yet, and these are untested:
+
+* the real router, and AdGuard Home reached without a tunnel from another machine;
+* Kea actually serving DHCP from inside a jail (only the helper's reads and changes were checked there);
+* a Kea check that fails after a change on a real Kea (covered by unit tests with a fake only);
+* DHCPv6, shared networks, and reservations by client-id (vbsd-devices refuses to touch a subnet that has reservations it does not
+  manage);
+* any Kea or AdGuard Home version other than the ones above.
+
+No human other than the author has read the code, and it has not had a security audit.

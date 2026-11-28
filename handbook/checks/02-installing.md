@@ -1,0 +1,15 @@
+# 02 Installing
+- [x] captures/02-list, 02-dry-run, 02-menu: produced by tools/capture.py from the real vbsd-install on the VM.
+- [x] Options table: matches `vbsd-install --help` text.
+- [x] "build as you, install as root": plan lines in the captures ("as admin", `sudo sh contrib/freebsd/install.sh`); the Rust tests of vbsd-install (run.rs, plan.rs) and the live install of 2026-11-24.
+- [x] uninstall --all leaves settings: live-verified 2026-11-16 (installer end-to-end run).
+- [ ] One repository since 2026-11-28 (github.com/fedor4445/vbsd, every tool a folder): plan captures 02-dry-run, 02-menu, 02-screen-download re-taken from the new chooser; check the URL resolves once the repository is public.
+- [ ] How to get vbsd-install onto the router: `fetch` of the raw stub URL, and `git clone` + `--from`: written 2026-11-28 from the stub's code and the plan tests (one clone in ~/.cache/vbsd-install/src/vbsd shared by stub and chooser); try both once the repository is public.
+- [x] Screen captures 02-screen-*: tools/install-captures.sh, real chooser on the VM (nothing confirmed with y). The list/chosen/detail/confirm captures use a PATH without any vbsd- tool, so they show a machine where nothing is installed; health uses the VM's real state. Why texts come from each tool's contrib/why.txt.
+- [x] Keys table: matches src/app.rs (list, detail, confirm, health, result screens).
+- [x] Install, health line, remove, reinstall through the screens, rc.conf SHA256 identical before and after: live-verified 2026-11-24 (vbsd-ids).
+- [x] 02-list/02-dry-run/02-menu re-captured 2026-11-24 (seven tools; the menu now needs --ask).
+- [ ] The sudo password prompt during a screen run: not seen (the VM's sudo needs no password); the step is unit-tested only.
+- [ ] Fetching from the network (clone path of the stub and of the plain run): not tried, nothing is published.
+- [x] `d` (download only) and the `look` health level: unit-tested; the download last screen captured (02-screen-download). A real fetch is not tried (nothing published).
+- [x] show-guard in the helper tables (ch. 15): net, fw, vpn; the guard line in --status checked live 2026-11-24 (net, real sudoers from the staged package).

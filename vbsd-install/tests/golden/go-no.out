@@ -1,0 +1,6 @@
+
+Plan (install):
+  vbsd-net: cargo build --release --locked   (as admin)
+  vbsd-net: sudo sh contrib/freebsd/install.sh admin
+
+Go ahead? [y/N] stopped; nothing was done

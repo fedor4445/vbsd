@@ -1,0 +1,95 @@
+#!/bin/sh
+# vbsd-net-jail: runs the vbsd-net helper inside a jail, for a jail the admin listed.
+#
+#     vbsd-net-jail JAIL VERB [ARGS...]
+#
+# Root runs this through sudo (and the ssh gate). It checks, in this order: the shape of the jail's
+# name, the verb and its arguments (the same shapes as the gate and sudoers allow), that the jail is
+# on the allowlist /usr/local/etc/vbsd-jails.allow, that it is running and that it has its own network
+# stack (vnet). Then it runs
+# `jexec JAIL HELPER VERB ARGS...` with standard input passed through, so the helper works on the
+# jail's own files from inside the jail. Anything refused exits 2 and runs nothing.
+#
+# Allowlist lines: `NAME`, or `NAME /absolute/path/of/the/helper/inside/the/jail`, `#` for comments.
+set -f
+LC_ALL=C
+export LC_ALL
+
+ALLOW=/usr/local/etc/vbsd-jails.allow
+JLS=/usr/sbin/jls
+JEXEC=/usr/sbin/jexec
+DEFAULT_HELPER=/usr/local/sbin/vbsd-net-admin
+NEEDS_VNET=yes
+
+[ "$#" -ge 2 ] || exit 2
+NAME=$1
+VERB=$2
+shift 2
+
+# A jail name: letters, digits, _ and -, at most 32, not starting with -.
+case "$NAME" in
+    '' | -* | *[!A-Za-z0-9_-]*) exit 2 ;;
+esac
+[ "${#NAME}" -le 32 ] || exit 2
+
+hex64() {
+    case "$1" in *[!0-9a-f]* | '') return 1 ;; esac
+    [ "${#1}" -eq 64 ]
+}
+
+digits() {
+    case "$1" in *[!0-9]* | '') return 1 ;; esac
+    [ "${#1}" -le "${2:-9}" ]
+}
+
+case "$VERB" in
+    show-rcconf | show-rcconf-local | show-ifconfig | show-routes | show-hw | show-guard | show-arp-log | restore | guard-clear)
+        [ "$#" -eq 0 ] || exit 2
+        ;;
+    arp-log)
+        [ "$#" -eq 1 ] && { [ "$1" = on ] || [ "$1" = off ]; } || exit 2
+        ;;
+    confirm)
+        [ "$#" -eq 1 ] && digits "$1" 12 || exit 2
+        ;;
+    apply)
+        case "$#" in
+            1) hex64 "$1" || exit 2 ;;
+            3) { hex64 "$1" && [ "$2" = --guard ] && digits "$3"; } || exit 2 ;;
+            *) exit 2 ;;
+        esac
+        ;;
+    *) exit 2 ;;
+esac
+
+# On the allowlist? (a missing or unreadable file means no jail is allowed)
+HELPER=
+FOUND=no
+if [ -f "$ALLOW" ] && [ ! -L "$ALLOW" ]; then
+    while IFS= read -r line || [ -n "$line" ]; do
+        case "$line" in '' | '#'*) continue ;; esac
+        name=${line%% *}
+        [ "$name" = "$NAME" ] || continue
+        FOUND=yes
+        rest=${line#"$name"}
+        rest=${rest# }
+        case "$rest" in
+            '') ;;
+            /*) case "$rest" in *[!A-Za-z0-9/._-]* | *' '*) exit 2 ;; esac; HELPER=$rest ;;
+            *) exit 2 ;;
+        esac
+        break
+    done < "$ALLOW"
+fi
+[ "$FOUND" = yes ] || exit 2
+[ -n "$HELPER" ] || HELPER=$DEFAULT_HELPER
+
+"$JLS" -j "$NAME" jid >/dev/null 2>&1 || { echo "vbsd-net-jail: the jail $NAME is not running" >&2; exit 2; }
+if [ "$NEEDS_VNET" = yes ]; then
+    case "$("$JLS" -j "$NAME" vnet 2>/dev/null)" in
+        1 | new) ;;
+        *) echo "vbsd-net-jail: the jail $NAME does not have its own network stack (vnet)" >&2; exit 2 ;;
+    esac
+fi
+
+exec "$JEXEC" "$NAME" "$HELPER" "$VERB" "$@"

@@ -1,0 +1,28 @@
+ vbsd-dns  resolver on router.example
+  1 Overview   2 Local names   3 Upstreams   4 Blocked   5 Who may ask
+zone   home.example          other names are asked as usual
+A      nas.home.example      192.0.2.30  (+ reverse)
+A      printer.home.example  192.0.2.20
+AAAA   nas6.home.example     2001:db8:1::30
+CNAME  files.home.example    nas.home.example
+                   ┌ Save this? ────────────────────────────────────────────────────────────────────────┐
+                   │Add a name: this is what changes in the file.                                       │
+                   │                                                                                    │
+                   │+     local-data: "camera.home.example. IN A 192.0.2.40"                            │
+                   │+     local-data-ptr: "192.0.2.40 camera.home.example."                             │
+                   │                                                                                    │
+                   │! This router has the IPv6 address 2001:db8:1::1, but the resolver listens on IPv4  │
+                   │addresses only, so IPv6 clients cannot ask it. Add 2001:db8:1::1 in "Who may ask"   │
+                   │(listen on an address).                                                             │
+                   │                                                                                    │
+                   │It is checked with the resolver's own checker first, backed up, loaded, and put back│
+                   │if the resolver stops answering. y to save, n to cancel.                            │
+                   └────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+ ! This router has the IPv6 address 2001:db8:1::1, but the resolver listens on IPv4 addresses only, so IPv6 clients cannot a
+
+ y save  n cancel  j/k scroll

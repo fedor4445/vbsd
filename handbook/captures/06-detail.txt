@@ -1,0 +1,26 @@
+vbsd-net  |  router.example  |  4 interfaces
+Interface    Role     IPv4                     IPv6                           Link        Note
+igb0         WAN      dhcp (203.0.113.10/24)   slaac (2001:db8:ff::10/64)     up
+igb1         LAN      192.0.2.1/24             2001:db8:1::1/64               up          your connection
+igb1.20      IoT      198.51.100.1/24          -                              up
+igb2                  -                        -                              no carrier  not in rc.conf
+                    ┌ Interface ───────────────────────────────────────────────────────────────────┐
+                    │igb0  (WAN)                                                                   │
+                    │MAC:   00:25:90:aa:bb:01                                                      │
+                    │Card:  Intel(R) I350 Gigabit Network Connection on pci2                       │
+                    │Speed: 1 Gb/s full-duplex                                                     │
+                    │IPv4:  dhcp (203.0.113.10/24)                                                 │
+                    │IPv6:  slaac (2001:db8:ff::10/64)                                             │
+                    │Link:  up                                                                     │
+                    │                                                                              │
+                    │In rc.conf:                                                                   │
+                    │  ifconfig_igb0="DHCP"                                                        │
+                    │  ifconfig_igb0_descr="WAN"                                                   │
+                    │  ifconfig_igb0_ipv6="inet6 accept_rtadv"                                     │
+                    └──────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+j/k move  Enter detail  e edit  a advanced  A box settings  v add vlan  d remove vlan  g routes  f first setup  r reload
+ ? help  q quit

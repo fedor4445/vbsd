@@ -1,0 +1,10 @@
+$ sh vbsd-install --apps net,vpn --account admin --jail web --dry-run
+
+Plan (install):
+  fetch https://github.com/fedor4445/vbsd into /home/admin/.cache/vbsd-install/src/vbsd
+  vbsd-net: cargo build --release --locked   (as admin)
+  vbsd-net: sudo sh contrib/freebsd/install.sh admin --jail web
+  vbsd-vpn: cargo build --release --locked   (as admin)
+  vbsd-vpn: sudo sh contrib/freebsd/install.sh admin --jail web
+
+dry run: nothing was done

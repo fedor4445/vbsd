@@ -1,0 +1,8 @@
+
+Plan (install):
+  vbsd-net: cargo build --release --locked   (as admin)
+  vbsd-net: sudo sh contrib/freebsd/install.sh admin
+  vbsd-dns: cargo build --release --locked   (as admin)
+  vbsd-dns: sudo sh contrib/freebsd/install.sh admin
+
+dry run: nothing was done

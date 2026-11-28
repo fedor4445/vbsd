@@ -1,0 +1,28 @@
+vbsd-vpn  |  local  |  wg0 Phones  |  your session arrives on vtnet0
+Name           Key          Addresses                    Handshake      Transfer               State
+
+
+
+
+
+
+
+
+       ┌ Add a peer ────────────────────────────────────────────────────────────────────────────────────────────────┐
+       │Its public key (paste it):                                                                                  │
+       │(the device's WireGuard app shows it; never its private key)                                                │
+       │> _                                                                                                         │
+       │                                                                                                            │
+       │Enter accepts, Esc cancels.                                                                                 │
+       │                                                                                                            │
+       └────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+j/k move  Enter detail  a add peer  e edit  d disable/enable  x remove  c client config  w config  s status  Esc back  ?
+help

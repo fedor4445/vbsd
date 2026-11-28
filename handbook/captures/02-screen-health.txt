@@ -1,0 +1,23 @@
+Health
+What each installed tool says about itself. Read-only; nothing here changes
+anything.
+
+ ok        vbsd-net: 1 interfaces, 1 up, wan vtnet0 up, forwarding off
+ down      vbsd-fw: pf not running, not enabled at boot, nat 1, forwards not
+           editable, filter rules not editable
+ ok        vbsd-vpn: 0 interfaces (0 up), 0 peers (0 enabled), 0 with a
+           handshake in the last 3 min
+ ok        vbsd-dhcp: 1 subnets, 0 leases, 0 pools nearly full, 0 problems
+ ok        vbsd-dns: running, 0 names, 1 blocked, 0 upstreams, 0 problems
+ ok        vbsd-devices: 2 seen, 2 reserved, 0 problems
+ ok        vbsd-ids: suricata running, 0 alerts today
+
+
+
+
+
+
+
+
+
+r read again   Enter start the tool   Esc back

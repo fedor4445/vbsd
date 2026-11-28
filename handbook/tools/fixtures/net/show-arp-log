@@ -1,0 +1,3 @@
+net.link.ether.inet.log_arp_movements: 1
+net.link.ether.inet.log_arp_permanent_modify: 1
+net.link.ether.inet.log_arp_wrong_iface: 1

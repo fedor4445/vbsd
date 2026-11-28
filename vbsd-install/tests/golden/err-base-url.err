@@ -1,0 +1,1 @@
+vbsd-install: VBSD_REPO_URL must start with https://, ssh:// or git@ (not http://x)

@@ -1,0 +1,14 @@
+# 10 vbsd-dns
+- [x] Screens: tools/dns-captures.sh (the REAL current vbsd-dns reading tools/fixtures/dns, dns-new made by make-dhcp-dns.py via tools/fake-ssh; nothing applied). The chapter says so.
+- [x] One file /var/unbound/conf.d/vbsd-dns.conf, nothing else edited, hand edits shown read-only: README + dnsconf.rs.
+- [x] Names, aliases, zones, reverse names; lower case with one dot: captures 11-names..11-add-zone; dnsconf.rs tests.
+- [x] "Leave For empty = everything", server syntax address[@port][#name], TLS needs a certificate name: edit.rs; captures 11-upstream-*.
+- [x] A second "everything" upstream is ignored by Unbound (exit 0): docs/findings.md; capture 11-upstream-everything; live-verified.
+- [x] Blocked and "a domain cannot be both zone and blocked": dnsconf.rs; capture 11-blocked.
+- [x] Allow/refuse/deny, listen, port; restart vs reload: README/findings; captures 11-access..11-port (live-verified from another machine).
+- [x] Apply order (lock, hash guard, checker on a scratch copy of the whole config, backup, install, reload, confirm): change.rs / README.
+- [x] Undo = put back the newest backup, restart, confirm answering; one step only, NOT a redo (dns change.rs restore_latest). Chapter wording matches (differs from vbsd-dhcp, whose undo goes through the checks and can be repeated).
+- [ ] Not run for this chapter: an actual apply (the fixtures refuse); live-verified on the VM per README/findings.
+- [ ] Not verified: DoT to a real server; the package resolver (stated as unsupported).
+- [x] 2026-11-22: warning "router has an IPv6 address but the resolver listens on IPv4 only" and the next-unlisted-address suggestion in the listen form: warnings.rs / edit.rs tests.
+- [ ] Not seen live: the test VM has no global IPv6 address.

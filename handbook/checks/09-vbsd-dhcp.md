@@ -1,0 +1,11 @@
+# 09 vbsd-dhcp
+- [x] Screens: tools/dhcp-captures.sh (the REAL current vbsd-dhcp reading tools/fixtures/dhcp, dhcp-new made by make-dhcp-dns.py via tools/fake-ssh; nothing applied). The chapter says so.
+- [x] Overview warnings (reserved address inside a pool, interface not listened on, no DNS server): captures 10-overview; each is a real warning in warnings.rs.
+- [x] Setup text (comments lost, reservations move unchanged, backup): capture 10-setup + README. Refusals (shared networks, option with extra settings, foreign include): README.
+- [x] Form fields, lease-time syntax, validation: edit.rs / README; captures 10-edit-form, 10-edit-preview, 10-edit-lease.
+- [x] Order of the apply steps, Kea's own error line, stopped Kea, interface created after Kea started: README + docs/findings.md (all live-verified on the VM, big test 2026-11-16).
+- [x] Suggestion for a new subnet (first uncovered address; can be the WAN): capture 10-add-form.
+- [x] Remove keeps reservations: capture 10-remove-preview. Undo section-dependent and refuses to undo setup/eject: capture 10-undo + README.
+- [x] Eject and uninstall refusal: capture 10-eject + README. Remote: no timer; --jail; --status: README.
+- [ ] Not run for this chapter: an actual apply (the fixtures refuse); live-verified on the VM per README/findings.
+- [ ] DHCPv6 is stated as not covered.

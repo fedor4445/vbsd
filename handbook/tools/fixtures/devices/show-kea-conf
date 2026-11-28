@@ -1,0 +1,33 @@
+@@ file 848 /usr/local/etc/kea/kea-dhcp4.conf
+{
+  "Dhcp4": {
+    "interfaces-config": { "interfaces": [ "igb1", "igb1.20" ] },
+    "lease-database": { "type": "memfile", "persist": true, "name": "/var/db/kea/kea-leases4.csv" },
+    "valid-lifetime": 3600,
+    "subnet4": [
+      {
+        "id": 1, "subnet": "192.0.2.0/24",
+        "pools": [ { "pool": "192.0.2.100 - 192.0.2.199" } ],
+        "option-data": [ { "name": "routers", "data": "192.0.2.1" }, { "name": "domain-name-servers", "data": "192.0.2.1" } ],
+        "reservations": <?include "/usr/local/etc/kea/reservations-1.json"?>
+      },
+      {
+        "id": 20, "subnet": "198.51.100.0/24",
+        "pools": [ { "pool": "198.51.100.100 - 198.51.100.199" } ],
+        "option-data": [ { "name": "routers", "data": "198.51.100.1" } ],
+        "reservations": <?include "/usr/local/etc/kea/reservations-20.json"?>
+      }
+    ]
+  }
+}
+
+@@ file 380 /usr/local/etc/kea/reservations-1.json
+[
+  { "hw-address": "aa:bb:cc:01:00:20", "ip-address": "192.0.2.20", "hostname": "printer", "user-context": { "comment": "Hall printer" } },
+  { "hw-address": "aa:bb:cc:01:00:30", "ip-address": "192.0.2.30", "hostname": "nas", "user-context": { "comment": "File server, cupboard" } },
+  { "hw-address": "aa:bb:cc:01:00:60", "ip-address": "192.0.2.110", "hostname": "projector" }
+]
+@@ file 148 /usr/local/etc/kea/reservations-20.json
+[
+  { "hw-address": "aa:bb:cc:02:00:40", "ip-address": "198.51.100.40", "hostname": "thermostat", "user-context": { "comment": "Upstairs hall" } }
+]

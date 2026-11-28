@@ -1,0 +1,30 @@
+[package]
+name = "vbsd-install"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "BSD-2-Clause"
+repository = "https://github.com/fedor4445/vbsd"
+readme = "README.md"
+description = "Choose which tools of vbsd, a FreeBSD router toolkit, to put on a FreeBSD router, see why, and look at their health"
+
+[lib]
+name = "vbsd_install"
+path = "src/lib.rs"
+
+[[bin]]
+name = "vbsd-install-chooser"
+path = "src/main.rs"
+
+[dependencies]
+crossterm = "=0.29.0"
+ratatui = "=0.30.2"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+indexing_slicing = "warn"
+unwrap_used = "warn"
+dbg_macro = "warn"

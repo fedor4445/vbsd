@@ -1,0 +1,28 @@
+vbsd-fw  |  router.example  |  pf: running, enabled at boot  |  your session arrives on igb1
+nat: not placed in pf.conf yet (press p)
+rdr: not placed in pf.conf yet (press p)
+filter: not placed in pf.conf yet (press p)
+Block    Rule                                                                              Note
+
+
+       ┌ Place a block in pf.conf ──────────────────────────────────────────────────────────────────────────────────┐
+       │Place it before line:                                                                                       │
+       │(the line number, or one past the last line for the very end)                                               │
+       │> 4_                                                                                                        │
+       │                                                                                                            │
+       │   1  # /etc/pf.conf                                                                                        │
+       │   2  set skip on lo0                                                                                       │
+       │   3  scrub in all                                                                                          │
+       │   4  block in all                                                                                          │
+       │   5  pass out all keep state                                                                               │
+       │                                                                                                            │
+       │Enter accepts, Esc cancels.                                                                                 │
+       └────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+j/k move  Enter detail  Tab card  a add  x remove  K/J move rule  p place a block  T test a packet  X drop states  w pf.conf
+ s loaded rules  r reload  ? help  q quit

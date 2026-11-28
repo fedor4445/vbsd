@@ -1,0 +1,28 @@
+ vbsd-dns  resolver on router.example
+  1 Overview   2 Local names   3 Upstreams   4 Blocked   5 Who may ask
+ The resolver
+   running, Unbound 1.25.1
+   up 1 day 2 hours
+   18423 questions since it started, 67% answered from the cache
+
+ Settings written by vbsd-dns
+   0 names, 0 zones, 0 blocked, 0 upstreams, 0 rules
+   listens on the router itself only
+
+ Set by the system (not changed here)
+   everything is sent to 203.0.113.53
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ j/k move  Tab section  f empty the cache  u undo  ? help  q quit

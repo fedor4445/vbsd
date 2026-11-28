@@ -1,0 +1,27 @@
+Settings (suricata.yaml, read-only)
+Config file: /usr/local/etc/suricata/suricata.yaml   (read-only: edit it by hand)
+
+Capture sections in the file (the start command decides which one runs):
+  pcap: eth0
+  af-packet: eth0
+  netmap: eth2
+
+Networks:
+  HOME_NET      [192.168.0.0/16,10.0.0.0/8,172.16.0.0/12]
+  EXTERNAL_NET  !$HOME_NET
+
+Rules:
+  rule path        /var/lib/suricata/rules
+  rule files       suricata.rules
+  threshold file   default (threshold.config next to suricata.yaml)
+  classification   /usr/local/etc/suricata/classification.config
+
+Logging:
+  log directory    /var/log/suricata/
+  outputs          fast (on), eve-log (on), tls-store (off), pcap-log (off), alert-debug (off), stats (on), file-store (off)
+, tcp-data (off), http-body-data (off), lua (off)
+  command socket   auto (needed for live rule reloads)
+
+Network cards (found on this machine):
+  vtnet0   VirtIO Networking Adapter      10 Gb/s full-duplex    WAN  watched by Suricata
+settings  R reload   1 alerts   2 rules   4 updates   7 logs   8 cards                                              lines 1-26 of 27

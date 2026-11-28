@@ -1,0 +1,28 @@
+vbsd-vpn  |  local  |  Tailscale  |  your session arrives on vtnet0
+Tailscale: needs a login, this router is router
+
+Device                   State     Role                 Addresses
+
+
+
+
+
+
+            ┌ Log in with an auth key ─────────────────────────────────────────────────────────────────────────┐
+            │Auth key (it is not shown while you type):                                                        │
+            │(a one-time key from the Tailscale admin console, starting with tskey-)                           │
+            │> ***********************************_                                                            │
+            │                                                                                                  │
+            │Enter accepts, Esc cancels.                                                                       │
+            │                                                                                                  │
+            └──────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+
+j/k move  e service on  x service off  l log in  p settings  u connect  d disconnect  r reload  t tunnels  ? help

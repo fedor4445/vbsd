@@ -1,0 +1,61 @@
+#!/bin/sh
+# vbsd-dns-gate: the forced command of the remote account.
+#
+# In ~dnsadmin/.ssh/authorized_keys the key is restricted to this script:
+#
+#   restrict,from="<workstation>",command="/usr/local/libexec/vbsd-dns-gate" ssh-ed25519 AAAA... vbsd-dns
+#
+# It passes on only `sudo -n /usr/local/sbin/vbsd-dns-admin <verb> ...` with the helper's own
+# verbs and argument shapes (the same ones the sudoers file allows), or the same verbs through the
+# jail wrapper for a named jail (`sudo -n /usr/local/libexec/vbsd-dns-jail NAME VERB ...`).
+# Everything else exits 2. The input of `apply` goes through untouched.
+set -f
+LC_ALL=C
+export LC_ALL
+
+cmd=${SSH_ORIGINAL_COMMAND:-}
+
+# Only letters, digits, space, / _ and - may appear anywhere in the line: no shell metacharacters.
+case "$cmd" in
+    '' | *[!A-Za-z0-9/_\ -]*) exit 2 ;;
+esac
+
+# shellcheck disable=SC2086  # the split is the point; globbing is off
+set -- $cmd
+[ "$#" -ge 4 ] || exit 2
+[ "$1" = sudo ] && [ "$2" = -n ] || exit 2
+PROGRAM=$3
+JAIL=
+case "$PROGRAM" in
+    /usr/local/sbin/vbsd-dns-admin) shift 3 ;;
+    /usr/local/libexec/vbsd-dns-jail)
+        # A jail name: letters, digits, _ and -, at most 32, not starting with -. Which names are
+        # allowed is decided by sudoers and the wrapper's allowlist.
+        JAIL=$4
+        case "$JAIL" in '' | -* | *[!A-Za-z0-9_-]*) exit 2 ;; esac
+        [ "${#JAIL}" -le 32 ] || exit 2
+        shift 4
+        ;;
+    *) exit 2 ;;
+esac
+[ "$#" -ge 1 ] || exit 2
+
+hex64() {
+    case "$1" in *[!0-9a-f]* | '') return 1 ;; esac
+    [ "${#1}" -eq 64 ]
+}
+
+case "$1" in
+    show-conf | show-system | show-ifconfig | status | flush | restore)
+        [ "$#" -eq 1 ] || exit 2
+        ;;
+    apply)
+        [ "$#" -eq 2 ] && hex64 "$2" || exit 2
+        ;;
+    *) exit 2 ;;
+esac
+
+if [ -n "$JAIL" ]; then
+    exec sudo -n "$PROGRAM" "$JAIL" "$@"
+fi
+exec sudo -n "$PROGRAM" "$@"

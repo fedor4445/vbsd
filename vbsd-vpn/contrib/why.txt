@@ -1,0 +1,4 @@
+Why: Set up WireGuard tunnels with their peers and keys and, if you use it, Tailscale, with a rollback timer when a change could cut you off.
+Needs: WireGuard (the wg program from the wireguard-tools package); Tailscale only if you want that part.
+Adds: the programs vbsd-vpn and vbsd-vpn-admin, a sudoers file for your account, one config file per tunnel under /usr/local/etc/vbsd-vpn, start_if files and cloned_interfaces lines in rc.conf for the tunnels you create.
+Removing: leaves your tunnels and their config files running as they are.

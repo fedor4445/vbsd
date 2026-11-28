@@ -1,0 +1,18 @@
+
+Plan (install):
+  vbsd-net: cargo build --release --locked   (as admin)
+  vbsd-net: sudo sh contrib/freebsd/install.sh admin
+  vbsd-fw: cargo build --release --locked   (as admin)
+  vbsd-fw: sudo sh contrib/freebsd/install.sh admin
+  vbsd-vpn: cargo build --release --locked   (as admin)
+  vbsd-vpn: sudo sh contrib/freebsd/install.sh admin
+  vbsd-dhcp: cargo build --release --locked   (as admin)
+  vbsd-dhcp: sudo sh contrib/freebsd/install.sh admin
+  vbsd-dns: cargo build --release --locked   (as admin)
+  vbsd-dns: sudo sh contrib/freebsd/install.sh admin
+  vbsd-devices: cargo build --release --locked   (as admin)
+  vbsd-devices: sudo sh contrib/freebsd/install.sh admin
+  vbsd-ids: cargo build --release --locked   (as admin)
+  vbsd-ids: sudo sh contrib/freebsd/install.sh admin
+
+dry run: nothing was done

@@ -1,0 +1,3 @@
+- [x] Hostile-input paragraph: src/fuzz.rs in dns, dhcp, net, fw, vpn; vpn peer-name fix commit 2026-11-17; ids read-only check of suritui/src/admin.rs.
+- [x] 2026-11-22: review results (fixes list, the one wrong reviewer finding about an empty sudoers argument, live checks, not tested live: link-local ssh and failed-apply paths): from the audit notes; every fix has a unit test, live items listed above.
+- [ ] Whole-source reviews of net, vpn, devices and fw were never done: the chapter must not claim them.

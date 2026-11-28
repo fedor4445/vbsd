@@ -1,0 +1,18 @@
+igb0: flags=8863<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> metric 0 mtu 1500
+	ether 00:25:90:aa:bb:01
+	inet 203.0.113.2 netmask 0xffffff00 broadcast 203.0.113.255
+	status: active
+igb1: flags=8863<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> metric 0 mtu 1500
+	ether 00:25:90:aa:bb:02
+	inet 192.0.2.1 netmask 0xffffff00 broadcast 192.0.2.255
+	inet6 fe80::225:90ff:feaa:bb02%igb1 prefixlen 64 scopeid 0x2
+	inet6 2001:db8:1::1 prefixlen 64
+	status: active
+igb1.20: flags=8863<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST> metric 0 mtu 1500
+	ether 00:25:90:aa:bb:02
+	inet 198.51.100.1 netmask 0xffffff00 broadcast 198.51.100.255
+	vlan: 20 vlanproto: 802.1q vlanpcp: 0 parent interface: igb1
+	status: active
+lo0: flags=8049<UP,LOOPBACK,RUNNING,MULTICAST> metric 0 mtu 16384
+	inet 127.0.0.1 netmask 0xff000000
+	inet6 ::1 prefixlen 128

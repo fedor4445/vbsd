@@ -1,0 +1,16 @@
+# 04 vbsd-vpn
+- [x] All screens are captures: tools/vpn-captures.sh on the VM (04-*, 05-*); the test machine's own tunnel label replaced by the substitution table.
+- [x] Keys on the list: footer of the capture; README "Keys on the keyboard".
+- [x] Interface wizard order (name, port, IPv4, IPv6, label) and preview text: capture 04-add-iface-preview.
+- [x] Files changed (wg0.conf 0600, start_if.wg0, rc.conf variables): README "Where the settings live"; checked in the live run (findings).
+- [x] Public key must be 44 characters ending in =: wizard.rs check_key message.
+- [x] Peer wizard fields (name, key, addresses, endpoint, keepalive, preshared y/n): wizard.rs fields_for AddPeer.
+- [x] Client config text, placeholder, Endpoint host (router name only remote): capture 04-client-config; wizard.rs show_client_config.
+- [x] Forwarding warnings (v4 and v6) in the preview: capture 04-add-peer-preview.
+- [x] Timer only when a change could cut the session (session interface or default route in a tunnel): edit.rs needs_guard = lockout warnings; live: peer edit over ssh showed no countdown.
+- [x] guard left over message and `guard-clear`: guard.rs start(); helper verb.
+- [x] uninstall leaves tunnels; --purge removes /var/db/vbsd-vpn: contrib uninstall.sh header; live-verified earlier.
+- [x] Backups in /var/db/vbsd-vpn/backups: change.rs Paths.
+- [x] Tailscale: service on/off writes only tailscaled_enable; login by page or key; settings only when logged in; lockout needs a second y; timer for changes that could cut the session: tsui.rs + live run with a real key.
+- [ ] Not captured: the Tailscale screen AFTER a login (device names of a real tailnet): described in words only.
+- [ ] Not captured: the "Keep this change?" screen for vbsd-vpn itself (it appears in chapter 3 from vbsd-net).

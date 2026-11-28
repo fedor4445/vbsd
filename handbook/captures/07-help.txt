@@ -1,0 +1,28 @@
+vbsd-fw  |  router.example  |  pf: running, enabled at boot  |  your session arrives on igb1
+nat: 1 rule            ┌ Keys ──────────────────────────────────────────────────────────────────────┐
+rdr: 1 rule            │j / k, arrows   move up and down                                            │
+filter: 3 rules        │Home / End      first / last rule                                           │
+Block    Rule          │Enter           details of the highlighted rule                             │
+nat      NAT 192.0.2.0/│Tab / Shift-Tab show the rules about one card only (with its defaults), then│
+rdr      forward tcp 80│the next card, then all                                                     │
+filter   allow the forw│a               add NAT, a port forward, a default, an allow rule or a rule │
+filter   block in on ig│between networks                                                            │
+filter   allow ssh in o│x               remove the highlighted rule (a forward takes its pass rule  │
+                       │along)                                                                      │
+                       │K / J           move the rule up / down inside its block                    │
+                       │p               place a block in pf.conf (the first time)                   │
+                       │T               test a packet: which line of pf.conf decides what happens to│
+                       │it (changes nothing)                                                        │
+                       │w               show pf.conf with line numbers                              │
+                       │s               show the rules that are loaded now, and pf's status         │
+                       │X               drop every pf state (open connections end; the rules are not│
+                       │changed)                                                                    │
+                       │r               read everything again                                       │
+                       │?               this help                                                   │
+                       │q  quit (closes a popup first)                                              │
+                       │                                                                            │
+                       │Only the lines between the `# vbsd-fw begin/end` markers are ever changed.  │
+                       │Esc closes this help.                                                       │
+                       └────────────────────────────────────────────────────────────────────────────┘
+j/k move  Enter detail  Tab card  a add  x remove  K/J move rule  p place a block  T test a packet  X drop states  w pf.conf
+ s loaded rules  r reload  ? help  q quit

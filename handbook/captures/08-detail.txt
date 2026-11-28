@@ -1,0 +1,28 @@
+vbsd-devices  |  all subnets  |  10 of 10 devices
+Name             FQDN                   IP                      MAC                How       Seen    Description
+(unnamed)                               192.0.2.1, 198.51.100.1 00:25:90:aa:bb:02  static    now
+printer          printer.lan            192.0.2.20              aa:bb:cc:01:00:20  reserved  now     Hall printer
+nas              nas.lan                192.0.2.30              aa:bb:cc:01:00:30  reserved  now     File server, cupboard
+(unnamed)                  ┌ Device ────────────────────────────────────────────────────────────┐
+alices-laptop    alices-lap│pixel-7                                                             │
+pixel-7          pixel-7.la│MAC: aa:bb:cc:01:00:52                                              │
+living-room-tv   living-roo│FQDN: pixel-7.lan                                                   │
+projector        projector.│Addresses: 192.0.2.102                                              │
+thermostat       thermostat│Description: -                                                      │    Upstairs hall
+camera-front     camera-fro│Subnet: subnet 1 (pool 192.0.2.100 - 192.0.2.199)                   │
+                           │How it got its address: lease                                       │
+                           │Kea reservation: no                                                 │
+                           │on the network now: yes                                             │
+                           │DNS name: no                                                        │
+                           │Last seen: now                                                      │
+                           │                                                                    │
+                           │Esc closes                                                          │
+                           │                                                                    │
+                           └────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+j/k move  / filter  Tab subnet  Enter detail  a add  p pin  e change  d remove  w wake  t tidy  r reload  ? help  q quit

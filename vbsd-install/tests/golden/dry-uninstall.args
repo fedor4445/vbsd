@@ -1,0 +1,6 @@
+--uninstall
+--apps
+vpn,dhcp
+--dry-run
+--from
+/s

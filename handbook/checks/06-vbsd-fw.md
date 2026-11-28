@@ -1,0 +1,24 @@
+# 06 vbsd-fw
+- [x] Screens: tools/fw-captures.sh (the REAL current vbsd-fw reading the prepared router tools/fixtures/fw, fw-new, fw-wan via tools/fake-ssh; nothing applied). The chapter says so.
+- [x] Three blocks, markers, read-only on hand edits, older nat/rdr lines above, pfctl -nf: README.
+- [x] Keys: footer + help capture (07-help).
+- [x] Place flow (p, block letter, line number prompt, preview with markers only): captures 07-place-*.
+- [x] NAT/forward proposals (WAN card, LAN network): captures 07-nat-iface/-source; wizard tests; found/implemented this session.
+- [x] Port forward writes rdr + pass rule together: capture 07-forward-preview; README.
+- [x] Policy form letters (i/o, b/p, 4/6/b) and lockout warning needing y twice: capture 07-policy-lockout; README.
+- [x] Allow services letters: capture 07-allow-form text.
+- [x] Every-change sequence: README.
+- [x] Uninstall flags --strip-markers/--purge; refuses while a timer waits: README.
+- [ ] Advice "the filter block normally goes after your block in all" is guidance (pf's last-match rule), not a claim about the tool: re-read when the book is proofread.
+- [ ] `vbsd-fw-admin restore` on a console: helper verb exists; not run for this chapter.
+- [x] 2026-11-22: restore reports "restored" only if the old pf.conf was reloaded, and a full restore removes its backup: change.rs tests; live apply/restore on the VM.
+- [x] 2026-11-22: apply and restore share `state/apply.lock`: change.rs (tests).
+- [ ] Open: verify only checks that `pfctl -sr` exits 0.
+- [x] 2026-11-22: reset states (X): captures/07-reset-states; live on the VM: `vbsd-fw-admin reset-states` answers `ok states cleared` (pf was off there), a verb with an argument is refused, the TUI asks, asks twice over ssh, then reports; sudoers, gate and jail wrapper list the verb (tests/gate.rs).
+- [ ] States dropped while pf is running with real connections open: not seen (pf was disabled on the VM).
+- [x] 2026-11-22: packet test (T): src/packet.rs + src/ptest.rs (pure walk, 16 + 5 tests incl. a fuzz of the line reader); captures 07-packet-blocked / 07-packet-forward from the real vbsd-fw on the prepared router. The chapter lists what it cannot read.
+- [ ] Packet test vs real pf: the verdicts follow pf's documented rules (last match, quick, default pass, forward before filter, in then out) and are unit-tested, but have not been compared with real traffic through pf on the VM (that needs pf enabled with a test network; never the management card).
+- [x] 2026-11-22: rule between networks (a, r): src/rules.rs (Rule::Net, 5 tests + fuzz of the JSON/line round trip), src/edit.rs (placement, 4 warnings, 200-rule limit, 4 tests), src/wizard.rs (the form, 3 tests); captures 07-net-form/-preview/-hosts-preview. Card filter (Tab): 07-card-filter.
+- [x] 2026-11-22 live on the VM: `pfctl -nf` accepts every form of the rule (7 lines incl. a list, icmp, icmp6, IPv6, a note); through the real TUI: place the filter block, add a rule between networks (guard + keep), the packet test names it by line, remove it (guard + keep); /etc/pf.conf restored to its original hash afterwards.
+- [ ] Network rules with real traffic through pf: not seen (pf was not enabled on the VM).
+- [x] 2026-11-22: keep a network apart (a, k): src/wizard.rs (2 tests: order allow-before-block, no duplicates, IPv6 fc00::/7, both families); capture 07-apart-preview.

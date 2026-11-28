@@ -1,0 +1,9 @@
+
+Plan (install):
+  vbsd-net: cargo build --release --locked   (as admin)
+  vbsd-net: sudo sh contrib/freebsd/install.sh admin --jail kea --jail dns1
+  vbsd-ids: cargo build --release --locked   (as admin)
+  vbsd-ids: sudo sh contrib/freebsd/install.sh admin
+  (vbsd-ids has no jail mode: the jails are not applied to it)
+
+dry run: nothing was done

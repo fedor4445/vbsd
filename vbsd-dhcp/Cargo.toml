@@ -1,0 +1,39 @@
+[package]
+name = "vbsd-dhcp"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "BSD-2-Clause"
+repository = "https://github.com/fedor4445/vbsd"
+readme = "README.md"
+description = "A terminal UI for the DHCP server (Kea DHCPv4) on a vanilla FreeBSD router: subnets, pools and options, locally or over ssh"
+
+[lib]
+name = "vbsd_dhcp"
+path = "src/lib.rs"
+
+[[bin]]
+name = "vbsd-dhcp"
+path = "src/main.rs"
+
+[[bin]]
+name = "vbsd-dhcp-admin"
+path = "src/bin/vbsd-dhcp-admin.rs"
+
+[dependencies]
+clap = { version = "=4.6.7", features = ["derive"] }
+crossterm = "=0.29.0"
+ratatui = "=0.30.2"
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+sha2 = "=0.10.9"
+toml = "=1.1.8"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+indexing_slicing = "warn"
+unwrap_used = "warn"
+dbg_macro = "warn"

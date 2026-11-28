@@ -1,0 +1,28 @@
+ vbsd-dns  resolver on router.example
+  1 Overview   2 Local names   3 Upstreams   4 Blocked   5 Who may ask
+zone   home.example          other names are asked as usual
+A      nas.home.example      192.0.2.30  (+ reverse)
+A      printer.home.example  192.0.2.20
+AAAA   nas6.home.example     2001:db8:1::30
+CNAME  files.home.example    nas.home.example
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ! This router has the IPv6 address 2001:db8:1::1, but the resolver listens on IPv4 addresses only, so IPv6 clients cannot a
+
+ j/k move  Tab section  a name  c alias  z zone  e edit  d remove  u undo  ? help  q quit

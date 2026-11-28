@@ -1,0 +1,28 @@
+vbsd-fw  |  router.example  |  pf: running, enabled at boot  |  your session arrives on igb1
+nat: 1 rule
+rdr: 1 rule
+filter: 3 rules
+igb1: coming in: nothing set here; going out: nothing set here   (a default applies when no rule above it decides)
+Block    Rule                                                                              Note
+filter   allow ssh in on igb1 (IPv4)                                                       ssh
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+showing the rules about igb1 (Tab for the next card)
+j/k move  Enter detail  Tab card  a add  x remove  K/J move rule  p place a block  T test a packet  X drop states  w pf.conf
+ s loaded rules  r reload  ? help  q quit

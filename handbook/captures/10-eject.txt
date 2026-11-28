@@ -1,0 +1,28 @@
+ vbsd-dhcp  DHCP server on router.example
+  1 Overview  ┌ Save this? ──────────────────────────────────────────────────────────────────────────────────┐
+ Kea DHCPv4   │Eject: put the subnets back in the Kea config: this is what changes in the file.              │
+   listens on │                                                                                              │
+   subnets: ma│+   "subnet4": [                                                                              │
+              │+     {                                                                                       │
+ Subnets      │+         "id": 1,                                                                            │
+   192.0.2.0/2│+         "subnet": "192.0.2.0/24",                                                           │
+   198.51.100.│+         "valid-lifetime": 7200,                                                             │
+              │+         "pools": [                                                                          │
+ Worth a look │+             { "pool": "192.0.2.100 - 192.0.2.199" }                                         │
+   ! Subnet 1:│+         ],                                                                                  │ress to
+another device│+         "option-data": [                                                                    │
+   ! Subnet 20│+             { "name": "routers", "data": "192.0.2.1" },                                     │Listening".
+   ! Subnet 20│+             { "name": "domain-name-servers", "data": "192.0.2.1" },                         │config sets
+one for every │+             { "name": "domain-name", "data": "home.example" }                               │
+              │+         ],                                                                                  │
+              │+         "reservations": <?include "/usr/local/etc/kea/reservations-1.json"?>                │
+              │+     },                                                                                      │
+              │+     {                                                                                       │
+              │+         "id": 20,                                                                           │
+              │+         "subnet": "198.51.100.0/24",                                                        │
+              │+         "pools": [                                                                          │
+              │+             { "pool": "198.51.100.100 - 198.51.100.199" }                                   │
+              │+         ],                                                                                  │
+              │+         "option-data": [                                                                    │
+              └──────────────────────────────────────────────────────────────────────────────────────────────┘
+ y save  n cancel  j/k scroll

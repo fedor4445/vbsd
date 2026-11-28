@@ -1,0 +1,3 @@
+hw igb0 pci2 Intel(R) I350 Gigabit Network Connection
+hw igb1 pci2 Intel(R) I350 Gigabit Network Connection
+hw igb2 pci2 Intel(R) I350 Gigabit Network Connection

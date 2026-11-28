@@ -1,0 +1,28 @@
+vbsd-vpn  |  local  |  wg0 Phones  |  your session arrives on vtnet0
+Name           Key          Addresses                    Handshake      Transfer               State
+
+
+
+       ┌ Add a peer ────────────────────────────────────────────────────────────────────────────────────────────────┐
+       │wg0 will change like this:                                                                                  │
+       │                                                                                                            │
+       │/usr/local/etc/vbsd-vpn/wg0.conf  (keys are never shown)                                                    │
+       │  + # name: Phone                                                                                           │
+       │  + [Peer]                                                                                                  │
+       │  + PublicKey = KqSQpFm1OArAoy0w3Bzu73g7bi+zVyq78vCFtr8umko=                                                │
+       │  + AllowedIPs = 10.77.0.2/32, fd00:77::2/128                                                               │
+       │  + PersistentKeepalive = 25                                                                                │
+       │now: the peers are reloaded; other peers keep their sessions                                                │
+       │                                                                                                            │
+       │! IPv4 forwarding is off, so peers can reach this router but not the networks behind it (vbsd-net can turn  │
+       │it on)                                                                                                      │
+       │! IPv6 forwarding is off, so peers can reach this router but not the networks behind it (vbsd-net can turn  │
+       │it on)                                                                                                      │
+       │                                                                                                            │
+       │[y] apply     [n] cancel                                                                                    │
+       └────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+j/k move  Enter detail  a add peer  e edit  d disable/enable  x remove  c client config  w config  s status  Esc back  ?
+help

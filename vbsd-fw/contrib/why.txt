@@ -1,0 +1,4 @@
+Why: Manage NAT, port forwards and a basic pf policy, and ask what a given packet would do, without hand-editing pf.conf.
+Needs: pf from the base system (and sudo or doas).
+Adds: the programs vbsd-fw and vbsd-fw-admin, a sudoers file for your account, a backup folder under /var/db/vbsd-fw. In /etc/pf.conf it writes only three blocks it marks itself; every other line stays yours.
+Removing: never changes a rule in pf.conf; the marked blocks stay and pf keeps working (an option removes the markers).

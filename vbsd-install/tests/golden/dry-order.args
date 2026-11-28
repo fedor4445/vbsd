@@ -1,0 +1,7 @@
+--apps
+dns,net,net
+--dry-run
+--account
+admin
+--from
+/s

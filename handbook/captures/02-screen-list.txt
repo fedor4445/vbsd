@@ -1,0 +1,24 @@
+vbsd-install   nothing is installed until you confirm   (* = installed)
+
+ [ ] net        network setup: interfaces, addresses, routes
+ [ ] fw         firewall: NAT, port forwards, a basic pf policy
+ [ ] vpn        WireGuard tunnels, and Tailscale
+ [ ] dhcp       DHCP server: subnets, pools, gateway and DNS for clients
+ [ ] dns        DNS resolver: who may ask, upstreams, local names, blocked
+                 domains
+ [ ] devices    DHCP reservations and DNS names for the devices on your
+                 networks
+ [ ] ids        Suricata alerts and rules
+
+vbsd-net   not installed
+Why:      Set interface roles, addresses and routes without editing /etc/rc.conf
+          by hand, with a preview before every change and an undo.
+Needs:    nothing beyond the base system (and sudo or doas).
+Adds:     the programs vbsd-net and vbsd-net-admin, a sudoers file for your
+          account, a backup folder under /var/db/vbsd-net. rc.conf changes only
+          through the tool, after a preview.
+Removing: leaves /etc/rc.conf exactly as it is; the router keeps working.
+
+
+Space choose  Enter details  i install  x remove  d download  h health  s start
+q quit

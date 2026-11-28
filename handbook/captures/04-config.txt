@@ -1,0 +1,28 @@
+vbsd-vpn  |  local  |  3 interfaces, 1 of 1 peers enabled  |  your session arrives on vtnet0
+Interface  For            Address                              Port   Peers   State
+wg0        Phones         10.77.0.1/24, fd00:77::1/64          51820  1/1     up
+wg1                                                                   0/0     down, read-only
+wg2        Office           10.78.0.1/24                         51821  0/0     up, read-only
+
+
+
+        ┌ wg0 config (keys hidden) ────────────────────────────────────────────────────────────────────────────────┐
+        │   1  # vbsd-vpn: managed by vbsd-vpn; edit it with that tool, hand edits make it read-only there         │
+        │   2  [Interface]                                                                                         │
+        │   3  PrivateKey = (hidden)                                                                               │
+        │   4  ListenPort = 51820                                                                                  │
+        │   5  # name: Phone                                                                                       │
+        │   6  [Peer]                                                                                              │
+        │   7  PublicKey = KqSQpFm1OArAoy0w3Bzu73g7bi+zVyq78vCFtr8umko=                                            │
+        │   8  AllowedIPs = 10.77.0.2/32, fd00:77::2/128                                                           │
+        │   9  PersistentKeepalive = 25                                                                            │
+        └──────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+j/k move  Enter peers  i info  a add interface  e address  x remove  w config  s status  r reload  ? help  q quit

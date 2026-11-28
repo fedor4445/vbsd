@@ -1,0 +1,30 @@
+Alert
+Signature     ET COMPROMISED Known Compromised or Hostile Host Traffic group 1
+Time          2026-11-15T21:24:08.290368+0000
+Interface     Internet (em0)
+Source        198.51.100.77:13562
+Destination   10.20.0.5:8080
+Protocol      TCP
+Action        allowed
+SID / rev     2500000 / 7804
+Severity      2
+ET severity   Major
+Confidence    -
+MITRE         -
+MITRE tactic  -
+Context       -
+Category      Misc Attack
+Target        Any
+Product       Any
+App proto     -
+Created       2011_04_28
+Updated       2026_11_13
+
+
+
+
+
+
+
+
+46 shown  Esc back   r rule   w raw   d disable rule   s silence src   S silence dest

@@ -1,0 +1,23 @@
+Last step: these will be removed
+Nothing has run yet.
+
+Plan (uninstall):
+  vbsd-net: sudo sh
+/home/admin/.cache/vbsd-install/src/vbsd-net/contrib/freebsd/uninstall.sh
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+y run these   n back

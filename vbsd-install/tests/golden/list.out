@@ -1,0 +1,7 @@
+ 1)  net      vbsd-net      network setup: interfaces, addresses, routes
+ 2)  fw       vbsd-fw       firewall: NAT, port forwards, a basic pf policy
+ 3)  vpn      vbsd-vpn      WireGuard tunnels, and Tailscale
+ 4)  dhcp     vbsd-dhcp     DHCP server: subnets, pools, gateway and DNS for clients
+ 5)  dns      vbsd-dns      DNS resolver: who may ask, upstreams, local names, blocked domains
+ 6)  devices  vbsd-devices  DHCP reservations and DNS names for the devices on your networks
+ 7)  ids      vbsd-ids      Suricata alerts and rules

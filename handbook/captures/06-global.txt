@@ -1,0 +1,26 @@
+vbsd-net  |  router.example  |  4 interfaces
+Interface    Role     IPv4                     IPv6                           Link        Note
+igb0         WAN      dhcp (203.0.113.10/24)   slaac (2001:db8:ff::10/64)     up
+igb1         LAN      192.0.2.1/24             2001:db8:1::1/64               up          your connection
+igb1.20      IoT      198.51.100.1/24          -                              up
+igb2                  -                        -                              no carrier  not in rc.conf
+            ┌ Advanced: the whole box ─────────────────────────────────────────────────────────────────────┐
+            │IPv6 on this box (the firewall's IPv6 rules are in vbsd-fw: its default form has an IPv4/IPv6 │
+            │letter):                                                                                      │
+            │  forwarding between networks: IPv4 on, IPv6 on   (g changes it)                              │
+            │  IPv6 default route: none                                                                    │
+            │  cards with IPv6 in rc.conf: igb0 automatic, igb1 2001:db8:1::1/64                           │
+            │                                                                                              │
+            │Which family the router's own connections try first (it does not change what your clients do):│
+            │  [1] automatic*     [2] IPv4 first     [3] IPv6 first                                        │
+            │                                                                                              │
+            │ARP messages in the kernel log (moved addresses and the like): on.   [l] switch them off      │
+            │                                                                                              │
+            │Esc closes                                                                                    │
+            └──────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+j/k move  Enter detail  e edit  a advanced  A box settings  v add vlan  d remove vlan  g routes  f first setup  r reload
+ ? help  q quit

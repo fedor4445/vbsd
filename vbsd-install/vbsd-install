@@ -1,0 +1,53 @@
+#!/bin/sh
+# vbsd-install: choose which tools of vbsd, a FreeBSD router toolkit, to put on this FreeBSD machine.
+#
+# This file only gets the chooser (the Rust program in this repository) built and runs it with the
+# same arguments. It holds no install logic; run `sh vbsd-install --help` for the options.
+# Needs: cargo (pkg install rust), and git when the chooser's sources are not next to this file.
+set -eu
+
+die() { echo "vbsd-install: $*" >&2; exit 1; }
+
+HERE=$(cd "$(dirname "$0")" && pwd)
+
+# With --from DIR the chooser's sources may be DIR/vbsd-install (no network needed).
+FROM=
+prev=
+for a in "$@"; do
+    [ "$prev" = --from ] && FROM=$a
+    prev=$a
+done
+
+if [ -f "$HERE/Cargo.toml" ] && [ -f "$HERE/src/main.rs" ]; then
+    SRC=$HERE
+elif [ -n "$FROM" ] && [ -f "$FROM/vbsd-install/Cargo.toml" ]; then
+    SRC=$FROM/vbsd-install
+else
+    REPO_URL=${VBSD_REPO_URL:-https://github.com/fedor4445/vbsd}
+    case "$REPO_URL" in
+        https://* | ssh://* | git@*) ;;
+        *) die "VBSD_REPO_URL must start with https://, ssh:// or git@ (not $REPO_URL)" ;;
+    esac
+    case "$REPO_URL" in
+        *[!A-Za-z0-9._/:@~-]*) die "VBSD_REPO_URL has characters a repository address does not need" ;;
+    esac
+    command -v git >/dev/null 2>&1 || die "git is not installed (pkg install git)"
+    # The same clone the chooser uses for the tools: every tool is a folder in it.
+    ROOT=${XDG_CACHE_HOME:-${HOME:-/nonexistent}/.cache}/vbsd-install/src/vbsd
+    if [ -d "$ROOT/.git" ]; then
+        git -C "$ROOT" fetch --quiet --depth 1 origin && git -C "$ROOT" checkout --quiet FETCH_HEAD ||
+            die "cannot update the sources in $ROOT"
+    else
+        rm -rf "$ROOT"
+        mkdir -p "$(dirname "$ROOT")"
+        git clone --quiet --depth 1 "$REPO_URL" "$ROOT" || die "cannot fetch $REPO_URL"
+    fi
+    SRC=$ROOT/vbsd-install
+    [ -f "$SRC/Cargo.toml" ] || die "$REPO_URL has no vbsd-install folder"
+fi
+
+command -v cargo >/dev/null 2>&1 || die "cargo is not installed (pkg install rust)"
+BIN=$SRC/target/release/vbsd-install-chooser
+[ -x "$BIN" ] || echo "vbsd-install: building the chooser (the first time takes a minute)" >&2
+(cd "$SRC" && cargo build --release --locked --quiet) || die "building the chooser failed"
+exec "$BIN" "$@"

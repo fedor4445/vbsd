@@ -1,0 +1,12 @@
+[book]
+title = "The vbsd Handbook: a FreeBSD router toolkit"
+authors = []
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"

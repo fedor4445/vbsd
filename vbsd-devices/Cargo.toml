@@ -1,0 +1,40 @@
+[package]
+name = "vbsd-devices"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "BSD-2-Clause"
+repository = "https://github.com/fedor4445/vbsd"
+readme = "README.md"
+description = "A terminal UI for DHCP reservations and local names on a vanilla FreeBSD router (Kea, optionally AdGuard Home)"
+
+[lib]
+name = "vbsd_devices"
+path = "src/lib.rs"
+
+[[bin]]
+name = "vbsd-devices"
+path = "src/main.rs"
+
+[[bin]]
+name = "vbsd-devices-admin"
+path = "src/bin/vbsd-devices-admin.rs"
+
+[dependencies]
+clap = { version = "=4.6.7", features = ["derive"] }
+crossterm = "=0.29.0"
+ratatui = "=0.30.2"
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+sha2 = "=0.10.9"
+toml = "=1.1.8"
+ureq = { version = "=3.5.0", default-features = false }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+indexing_slicing = "warn"
+unwrap_used = "warn"
+dbg_macro = "warn"

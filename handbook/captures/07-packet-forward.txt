@@ -1,0 +1,28 @@
+vbsd-fw  |  router.example  |  pf: running, enabled at boot  |  your session arrives on igb1
+nat: 1 rule
+rdr: 1 rule
+filter: 3 rules
+Block    Rule                                                                              Note
+nat     ┌ What happens to this packet? ────────────────────────────────────────────────────────────────────────────┐
+rdr     │  Arrives on     < igb0 >                                                                                 │
+filter  │  Protocol       < tcp >                                                                                  │
+filter  │  From           [198.18.0.5]                                                                             │
+filter  │  To             [203.0.113.10]                                                                           │
+        │> To port        [8080_]                                                                                  │
+        │  From port      []   (leave empty if you do not know it)                                                 │
+        │  Leaves through < worked out from the addresses >                                                        │
+        │                                                                                                          │
+        │first: a port forward sends it on to 192.0.2.10 port 80                                                   │
+        │coming in on igb0: PASSES by line 11: pass in quick on igb0 inet proto tcp from any to 192.0.2.10 port 80 │
+        │# web                                                                                                     │
+        │going out on igb1: PASSES no line matches, so pf lets it through (its default)                            │
+        │a pass keeps state, so the replies come back without a rule of their own                                  │
+        │                                                                                                          │
+        │Tab / arrows move   Left / Right change a choice   Esc closes   nothing here changes the router           │
+        └──────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+j/k move  Enter detail  Tab card  a add  x remove  K/J move rule  p place a block  T test a packet  X drop states  w pf.conf
+ s loaded rules  r reload  ? help  q quit

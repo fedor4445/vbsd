@@ -1,0 +1,28 @@
+vbsd-vpn  |  local  |  wg0 Phones  |  your session arrives on vtnet0
+Name           Key          Addresses                    Handshake      Transfer               State
+Phone          KqSQpFm1...  10.77.0.2/32, fd00:77::2/128 never          0 B in, 444 B out      enabled
+
+        ┌ Client config for Phone ─────────────────────────────────────────────────────────────────────────────────┐
+        │Put this in the WireGuard app on the device. The device made its own private key;                         │
+        │paste that key where the placeholder is. It is never sent to this router or shown here.                   │
+        │                                                                                                          │
+        │----- copy from here -----                                                                                │
+        │[Interface]                                                                                               │
+        │PrivateKey = <paste the private key the device made>                                                      │
+        │Address = 10.77.0.2/32, fd00:77::2/128                                                                    │
+        │                                                                                                          │
+        │[Peer]                                                                                                    │
+        │PublicKey = DH887Ia9lhhwxyTPt3SpQu8NoAzH5hQSW13hAFDxGh8=                                                  │
+        │Endpoint = YOUR-ROUTER-ADDRESS:51820                                                                      │
+        │AllowedIPs = 10.77.0.0/24, fd00:77::/64                                                                   │
+        │PersistentKeepalive = 25                                                                                  │
+        │----- to here -----                                                                                       │
+        │                                                                                                          │
+        │AllowedIPs above lists the tunnel network only; add your home networks (like 192.0.2.0/24) to reach them  │
+        │through the tunnel.                                                                                       │
+        │Replace the Endpoint host with the address or name your router can be reached at from outside.            │
+        └──────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+j/k move  Enter detail  a add peer  e edit  d disable/enable  x remove  c client config  w config  s status  Esc back  ?
+help

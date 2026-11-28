@@ -1,0 +1,28 @@
+ vbsd-dhcp  DHCP server on router.example
+  1 Overview   2 Subnets   3 Listening
+ Kea DHCPv4
+   listens on igb1
+   subnets: managed by vbsd-dhcp (press E to hand them back)
+
+ Subnets
+   192.0.2.0/24       3┌ Help ──────────────────────────────────────────────────────────────────────┐
+   198.51.100.0/24    1│vbsd-dhcp sets up the DHCP server (Kea) on a FreeBSD router.                │
+                       │                                                                            │
+ Worth a look          │Tab / Shift-Tab or 1-3   change section                                     │
+   ! Subnet 1: 1 reserv│j / k, g / G             move, first / last row                             │erved address to
+another device. Keep re│a  add   e or Enter  change a subnet   d  remove                            │
+   ! Subnet 20 (198.51.│S  set up (the first time)   E  eject (hand the subnets back)               │d it in "Listening".
+   ! Subnet 20 (198.51.│u  undo the last change   r  read the router again                          │your Kea config sets
+one for every subnet). │                                                                            │
+                       │Every change is shown as a preview first, checked by Kea's own checker,     │
+                       │backed up, loaded, and put back if Kea refuses it. Reservations (made       │
+                       │with vbsd-devices or by hand) are never touched. After E you can remove     │
+                       │the tool and your Kea config is a plain Kea config.                         │
+                       └────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+ any key continues

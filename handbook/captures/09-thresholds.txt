@@ -1,0 +1,30 @@
+Suppress and threshold entries  0 in threshold.config
+No entries. Open an alert and press s (source) or S (destination) to silence its rule for one host.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+0 entries  x remove   R reload   1 alerts   2 rules   4 updates

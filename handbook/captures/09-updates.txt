@@ -1,0 +1,30 @@
+Updates and status
+Suricata: running, version 8.0.7 RELEASE, up 12 d 3 h
+Loaded in memory: 28,789 rules (failed 0, skipped 0)
+Rules file: 69,466 rules, 40,677 disabled, written 2026-11-14 04:25 UTC (3 h ago)
+Rule download: demo-emerging.rules.tar.gz, fetched 2026-11-14 04:23 UTC (3 h ago)
+Your changes: 2 sids in disable.conf, 0 in enable.conf
+Daily update (root cron): 23 4 * * * /usr/local/sbin/suricata-update-reload.sh
+Update running now: no
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+updates and status  U update now   R reload   1 alerts   2 rules   3 sources

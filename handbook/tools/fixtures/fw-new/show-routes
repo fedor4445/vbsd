@@ -1,0 +1,13 @@
+Routing tables
+
+Internet:
+Destination        Gateway            Flags     Netif Expire
+default            203.0.113.1        UGS        igb0
+127.0.0.1          link#4             UH          lo0
+192.0.2.0/24       link#2             U          igb1
+203.0.113.0/24     link#1             U          igb0
+
+Internet6:
+Destination                       Gateway                       Flags     Netif Expire
+default                           fe80::1%igb0                  UG         igb0
+2001:db8:1::/64                   link#2                        U          igb1

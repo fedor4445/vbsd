@@ -1,0 +1,16 @@
+# 11 A router from scratch, 12 Troubleshooting, 13-18 Reference
+- [x] Option names, defaults and ranges (user defaults, guard_seconds 10-600 default 60, autodetect_seconds 0 or 2-600): read from each tool's config.rs; `--status` on every tool except vbsd-ids and `--local` requirement for net/fw/vpn: checked by running the built binaries.
+- [x] Helper verbs per tool: printed by each `vbsd-X-admin print-sudoers` (vpn Tailscale verbs and ids commands from sudoers.rs); gate/jail description: contrib scripts + README.
+- [x] Files per tool: READMEs + chapter 3 table; rc.conf variable list: vbsd-net README.
+- [x] Keys: footers and help screens of the real programs (captures 06/07/08/09/10/11-help) plus vbsd-vpn README for its screens.
+- [x] Troubleshooting entries come from messages the tools print and from docs/findings.md (stopped Kea, interface created after Kea started, Kea error line, "rollback guard already waiting", pf not loaded, "second everything upstream", hand-edited file read-only).
+- [x] Router-from-scratch order: net (walks gateways and forwarding in the first setup), fw (place blocks nat, rdr, filter), devices setup before dhcp setup, dhcp (suggestion from an uncovered interface address; Listening), dns, vpn (fw has no wizard for the WireGuard port: README says open it in pf by hand), ids.
+- [x] What has been verified: summarised from the READMEs and the big test; "not seen to work" list matches the READMEs.
+- [ ] Not run as a whole: the router-from-scratch sequence has not been walked end to end on one machine in this order; each step was verified on its own.
+- [x] 2026-11-22: 30 s lock wait message (troubleshooting): `lock_within` in net, vpn, dhcp, devices, dns, fw.
+- [x] 2026-11-22: `--user root` refused with `"root" is not a usable account name`: names.rs/hostuser.rs in all six client tools; live on the VM.
+- [x] 2026-11-22: lock files /var/db/vbsd-rcconf.lock (net+vpn) and /var/db/vbsd-kea.lock (dhcp+devices): change.rs; check-conformance.sh in router-tools-design checks the paths.
+- [x] 2026-11-22: helper reference (seconds left, restore cancels guard after success): admin.rs in net/fw/vpn.
+- [x] 2026-11-22: troubleshooting entries for offloads (still has rxcsum on: live message from the epair), driver-decides stays off (change.rs/edit.rs warning), damaged sysctl.conf markers (arplog.rs test), unreadable ARP state (wizard.rs message), states NOT dropped (fw app.rs status).
+- [x] 2026-11-22 re-read against the programs: helper verb table vs each `print-sudoers` (net lacked show-rcconf-local: fixed); option names and default accounts vs each `--help` (vbsd-ids uses --router, has --rules-dir, update-rules and print-sudoers and no --host/--jail/--status/--json: chapter 16 said otherwise, fixed); vbsd-install options vs `--help` (all ten listed); keys vs the footers in ui.rs.
+- [x] 2026-11-22 captures regenerated for net, fw, dns, dhcp, devices (dhcp and devices unchanged; dns now shows the IPv6 listening warning). Not regenerated: vpn (04, 05) and ids (09): their scripts need the test VM's demo setup, and their screens did not change; the broken local attempt was discarded.

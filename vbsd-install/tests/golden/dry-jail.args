@@ -1,0 +1,11 @@
+--apps
+net,ids
+--jail
+kea
+--jail
+dns1
+--dry-run
+--account
+admin
+--from
+/s

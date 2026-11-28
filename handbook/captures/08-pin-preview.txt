@@ -1,0 +1,28 @@
+vbsd-devices  |  all subnets  |  10 of 10 devices
+Name             FQDN                   IP                      MAC                How       Seen    Description
+(unnamed)                               192.0.2.1, 198.51.100.1 00:25:90:aa:bb:02  static    now
+printer          printer.lan            192.0.2.20              aa:bb:cc:01:00:20  reserved  now     Hall printer
+nas              nas.lan                192.0.2.30              aa:bb:cc:01:00:30  reserved  now     File server, cupboard
+(unnamed)                               192.0.2.50              aa:bb:cc:01:00:99  static    now
+alices-laptop    alices-laptop.lan      192.0.2.101             aa:bb:cc:01:00:51  lease     now
+pixel-7   ┌ Pin a device ────────────────────────────────────────────────────────────────────────────────────────┐
+living-roo│Pin a device in subnet 1                                                                              │
+projector │                                                                                                      │
+thermostat│Name: garage-camera                                                                                   │
+camera-fro│IP: 192.0.2.50                                                                                        │
+          │MAC: aa:bb:cc:01:00:99                                                                                │
+          │This will change:                                                                                     │
+          │  Kea  + reservation garage-camera aa:bb:cc:01:00:99 -> 192.0.2.50 "Camera over the garage door"      │
+          │(subnet 1)                                                                                            │
+          │  (no DNS records here: the name is kept as the reservation's hostname)                               │
+          │                                                                                                      │
+          │y applies it, Esc cancels                                                                             │
+          └──────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+j/k move  / filter  Tab subnet  Enter detail  a add  p pin  e change  d remove  w wake  t tidy  r reload  ? help  q quit

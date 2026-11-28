@@ -1,0 +1,28 @@
+vbsd-devices  |  all subnets  |  10 of 10 devices
+Name             FQDN                   IP                      MAC                How       Seen    Description
+(unnamed)                               192.0.2.1, 198.51.100.1 00:25:90:aa:bb:02  static    now
+printer          printer.lan            192.0.2.20              aa:bb:cc:01:00:20  reserved  now     Hall printer
+nas              nas.lan                192.0.2.30              aa:bb:cc:01:00:30  reserved  now     File server, cupboard
+(unnamed) ┌ Setup ───────────────────────────────────────────────────────────────────────────────────────────────┐
+alices-lap│Set up vbsd-devices                                                                                   │
+pixel-7   │                                                                                                      │
+living-roo│vbsd-devices keeps each subnet's reservations in a file of its own, so it can add, change             │
+projector │and remove them without touching the rest of your Kea config.                                         │
+thermostat│                                                                                                      │
+camera-fro│What will happen                                                                                      │
+          │  - subnet 1: 3 reservations move to /usr/local/etc/kea/reservations-1.json                           │
+          │  - subnet 20: 1 reservation moves to /usr/local/etc/kea/reservations-20.json                         │
+          │  - Your Kea config gets one include line per file; everything else stays as it is.                   │
+          │  - Comments inside the moved lists (such as a note after a reservation) are not kept.                │
+          │  - A backup of the config is saved first. Kea then reloads; if it does not accept                    │
+          │    the result, the change is undone.                                                                 │
+          │                                                                                                      │
+          │y  apply     d  show the exact change     Esc  cancel                                                 │
+          └──────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+j/k move  / filter  Tab subnet  Enter detail  a add  p pin  e change  d remove  w wake  t tidy  r reload  ? help  q quit

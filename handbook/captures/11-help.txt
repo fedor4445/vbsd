@@ -1,0 +1,28 @@
+ vbsd-dns  resolver on router.example
+  1 Overview   2 Local names   3 Upstreams   4 Blocked   5 Who may ask
+ The resolver
+   running, Unbound 1.25.1
+   up 1 day 2 hours
+   18423 questions since it started, 67% answered from the cache
+
+ Settings written by vb┌ Help ──────────────────────────────────────────────────────────────────────┐
+   4 names, 1 zone, 2 b│vbsd-dns sets up the resolver (Unbound) on a FreeBSD router.                │
+   listens on 192.0.2.1│                                                                            │
+                       │Tab / Shift-Tab or 1-5   change section                                     │
+ Set by the system (not│j / k, g / G             move, first / last row                             │
+   everything is sent t│a  add   e or Enter  change   d  remove                                     │
+                       │u  undo the last change   r  read the router again                          │
+ Worth a look          │f  empty the cache (Overview)                                               │
+   ! This router has th│                                                                            │ so IPv6 clients cannot
+ask it. Add 2001:db8:1:│Every change is shown as a preview first, checked by the resolver's own     │
+                       │checker, backed up, loaded, and put back if the resolver stops answering.   │
+                       │The tool writes one file; if you remove the tool, that file stays and       │
+                       │the resolver keeps working.                                                 │
+                       └────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+ any key continues

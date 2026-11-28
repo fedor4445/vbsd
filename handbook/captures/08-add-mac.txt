@@ -1,0 +1,28 @@
+vbsd-devices  |  all subnets  |  10 of 10 devices
+Name             FQDN                   IP                      MAC                How       Seen    Description
+(unnamed)                               192.0.2.1, 198.51.100.1 00:25:90:aa:bb:02  static    now
+printer          printer.lan            192.0.2.20              aa:bb:cc:01:00:20  reserved  now     Hall printer
+nas              nas.lan                192.0.2.30              aa:bb:cc:01:00:30  reserved  now     File server, cupboard
+(unnamed)                               192.0.2.50              aa:bb:cc:01:00:99  static    now
+alices-laptop    alices-laptop.lan      192.0.2.101             aa:bb:cc:01:00:51  lease     now
+pixel-7          pixel-7.lan            192.0.2.102             aa:bb:cc:01:00:52  lease     now
+living-room-tv   living-room-tv.lan     192.0.2.103             aa:bb:cc:01:00:53  lease     now
+projector ┌ Add a device ────────────────────────────────────────────────────────────────────────────────────────┐
+thermostat│Add a device in subnet 1                                                                              │
+camera-fro│                                                                                                      │
+          │Name: scanner                                                                                         │
+          │MAC address (Tab picks a device that is on the network):                                              │
+          │> _                                                                                                   │
+          │                                                                                                      │
+          │Enter next, Esc cancels                                                                               │
+          └──────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+
+
+
+
+
+
+
+j/k move  / filter  Tab subnet  Enter detail  a add  p pin  e change  d remove  w wake  t tidy  r reload  ? help  q quit

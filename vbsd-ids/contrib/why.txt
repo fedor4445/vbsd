@@ -1,0 +1,4 @@
+Why: Read what Suricata is alerting on, decide which rules are on, and watch several networks with their own rule sets.
+Needs: Suricata (the suricata package); suricata-update to refresh rules.
+Adds: the programs vbsd-ids and vbsd-ids-admin, a sudoers file for your account, rule and backup data under /var/db/vbsd-ids. It edits suricata.yaml only after a backup and Suricata's own check.
+Removing: leaves Suricata, its rules and the extra instances running as they are.

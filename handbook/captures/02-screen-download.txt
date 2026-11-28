@@ -1,0 +1,23 @@
+Last step: the sources of these will be downloaded
+Nothing has run yet.
+
+Plan (download):
+  fetch https://github.com/fedor4445/vbsd into
+/home/admin/.cache/vbsd-install/src/vbsd
+  (nothing is built or installed)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+y run these   n back

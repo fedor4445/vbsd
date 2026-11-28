@@ -1,0 +1,6 @@
+
+Plan (uninstall):
+  vbsd-vpn: sudo sh /s/vbsd-vpn/contrib/freebsd/uninstall.sh
+  vbsd-dhcp: sudo sh /s/vbsd-dhcp/contrib/freebsd/uninstall.sh
+
+dry run: nothing was done

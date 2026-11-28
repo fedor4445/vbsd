@@ -6,6 +6,8 @@ rust-version = "1.89"
 license = "BSD-2-Clause"
 repository = "https://github.com/fedor4445/vbsd"
 readme = "README.md"
+keywords = ["freebsd", "router", "network", "vlan", "tui"]
+categories = ["command-line-utilities", "network-programming"]
 description = "A terminal UI to set up networking on a vanilla FreeBSD router: interfaces, IPv4 and IPv6, VLANs, routes"
 
 [lib]

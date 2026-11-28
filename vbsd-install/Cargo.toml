@@ -6,6 +6,8 @@ rust-version = "1.89"
 license = "BSD-2-Clause"
 repository = "https://github.com/fedor4445/vbsd"
 readme = "README.md"
+keywords = ["freebsd", "router", "installer", "tui"]
+categories = ["command-line-utilities", "network-programming"]
 description = "Choose which tools of vbsd, a FreeBSD router toolkit, to put on a FreeBSD router, see why, and look at their health"
 
 [lib]

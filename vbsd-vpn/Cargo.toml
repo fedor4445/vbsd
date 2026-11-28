@@ -6,6 +6,8 @@ rust-version = "1.89"
 license = "BSD-2-Clause"
 repository = "https://github.com/fedor4445/vbsd"
 readme = "README.md"
+keywords = ["freebsd", "wireguard", "tailscale", "vpn", "tui"]
+categories = ["command-line-utilities", "network-programming"]
 description = "A terminal UI to set up WireGuard tunnels on a vanilla FreeBSD router, locally or over ssh"
 
 [lib]

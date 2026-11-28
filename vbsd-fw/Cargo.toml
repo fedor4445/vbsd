@@ -6,6 +6,8 @@ rust-version = "1.89"
 license = "BSD-2-Clause"
 repository = "https://github.com/fedor4445/vbsd"
 readme = "README.md"
+keywords = ["freebsd", "pf", "firewall", "nat", "tui"]
+categories = ["command-line-utilities", "network-programming"]
 description = "A terminal UI to set up NAT, port forwards and a basic firewall policy in pf.conf on a vanilla FreeBSD router"
 
 [lib]

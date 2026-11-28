@@ -6,6 +6,8 @@ rust-version = "1.89"
 license = "BSD-2-Clause"
 repository = "https://github.com/fedor4445/vbsd"
 readme = "README.md"
+keywords = ["freebsd", "dhcp", "kea", "wake-on-lan", "tui"]
+categories = ["command-line-utilities", "network-programming"]
 description = "A terminal UI for DHCP reservations and local names on a vanilla FreeBSD router (Kea, optionally AdGuard Home)"
 
 [lib]

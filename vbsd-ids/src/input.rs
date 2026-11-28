@@ -162,10 +162,9 @@ pub fn handle_key(app: &mut App, key: KeyEvent) -> bool {
         (m, KeyCode::Char('G') | KeyCode::End) if m.scrolls() => app.scroll_to_bottom(),
         (Mode::Detail, KeyCode::Char('r')) => app.set_mode(Mode::Rule),
         (Mode::Detail, KeyCode::Char('w')) => app.set_mode(Mode::Raw),
-        (Mode::Detail | Mode::Rule | Mode::Raw | Mode::Help | Mode::Sources | Mode::Updates | Mode::Thresholds | Mode::Settings | Mode::Cards | Mode::Home | Mode::Profiles | Mode::Logs, KeyCode::Esc) => {
-            app.set_mode(Mode::List)
+        (Mode::Detail | Mode::Rule | Mode::Raw | Mode::Help | Mode::Sources | Mode::Updates | Mode::Thresholds | Mode::Settings | Mode::Cards | Mode::Home | Mode::Profiles | Mode::Logs | Mode::RuleInfo, KeyCode::Esc) => {
+            app.go_back()
         }
-        (Mode::RuleInfo, KeyCode::Esc) => app.set_mode(Mode::Rules),
         _ => {}
     }
     false
@@ -180,7 +179,7 @@ fn rules_key(app: &mut App, code: KeyCode) {
         return;
     }
     if code == KeyCode::Esc {
-        app.set_mode(Mode::List);
+        app.go_back();
         return;
     }
     if code == KeyCode::Char('d') {
@@ -353,6 +352,8 @@ mod tests {
         handle_key(&mut a, ch('w'));
         assert_eq!(a.mode, Mode::Raw);
         handle_key(&mut a, k(KeyCode::Esc));
+        assert_eq!(a.mode, Mode::Detail);
+        handle_key(&mut a, k(KeyCode::Esc));
         assert_eq!(a.mode, Mode::List);
     }
 
@@ -433,5 +434,35 @@ mod tests {
             KeyEvent::new(KeyCode::Char('i'), KeyModifiers::CONTROL),
         );
         assert!(!a.hide_informational);
+    }
+
+    #[test]
+    fn esc_goes_back_one_step_to_the_screen_it_came_from() {
+        let mut a = two_cats();
+        handle_key(&mut a, k(KeyCode::Enter));
+        handle_key(&mut a, ch('r'));
+        assert_eq!(a.mode, Mode::Rule);
+        handle_key(&mut a, k(KeyCode::Esc));
+        assert_eq!(a.mode, Mode::Detail, "the rule text goes back to its alert, not to the list");
+        handle_key(&mut a, ch('w'));
+        assert_eq!(a.mode, Mode::Raw);
+        handle_key(&mut a, k(KeyCode::Esc));
+        assert_eq!(a.mode, Mode::Detail);
+        handle_key(&mut a, k(KeyCode::Esc));
+        assert_eq!(a.mode, Mode::List);
+        handle_key(&mut a, k(KeyCode::Esc));
+        assert_eq!(a.mode, Mode::List, "the alert list is the first screen: Esc stays there");
+        assert!(!handle_key(&mut a, k(KeyCode::Esc)), "and Esc never quits");
+    }
+
+    #[test]
+    fn going_back_keeps_the_highlighted_alert() {
+        let mut a = two_cats();
+        handle_key(&mut a, ch('j'));
+        handle_key(&mut a, k(KeyCode::Enter));
+        handle_key(&mut a, ch('r'));
+        handle_key(&mut a, k(KeyCode::Esc));
+        handle_key(&mut a, k(KeyCode::Esc));
+        assert_eq!((a.mode, a.selected_index()), (Mode::List, 1));
     }
 }

@@ -27,4 +27,4 @@ FILE_SHARING            2 2003811   OFF ET WEB_SPECIFIC_APPS phpHoo3 SQL Injecti
 GAMES                   2 2003831   on  ET WEB_SPECIFIC_APPS ResManager SQL Injection Attempt -- edit_day.php id_reserv INSE
 P2P                     2 2003902   on  ET WEB_SPECIFIC_APPS Apache Tomcat XSS Attempt -- implicit-objects.jsp
 SCADA                   2 2004042   on  ET WEB_SPECIFIC_APPS PHPEcho CMS SQL Injection Attempt -- gallery.php id UNION SELEC
-1,116 rules, 460 disabled  / search   s state   c clear   d disable   e enable   Enter rule   1 alerts   3 sources
+1,116 rules, 460 disabled  Esc back   / search   s state   c clear   d disable   e enable   Enter rule   1 alerts   3 source

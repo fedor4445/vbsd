@@ -24,4 +24,7 @@ Logging:
 
 Network cards (found on this machine):
   vtnet0   VirtIO Networking Adapter      10 Gb/s full-duplex    WAN  watched by Suricata
-settings  R reload   1 alerts   2 rules   4 updates   7 logs   8 cards                                              lines 1-26 of 27
+
+
+
+settings  Esc back   R reload   1 alerts   2 rules   4 updates   7 logs   8 cards   9 networks

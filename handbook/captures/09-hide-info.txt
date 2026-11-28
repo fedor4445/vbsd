@@ -27,4 +27,4 @@ SHELLCODE               1 19:35:39 Internet 198.51.100.7:1958     10.20.0.5:23  
                           05:20:07 Internet 203.0.113.200:36622   10.20.0.5:5060        ET CINS Active Threat Intelligence P
                           04:55:55 Internet 203.0.113.31:2538     10.20.0.5:23          ET CINS Active Threat Intelligence P
                           04:35:26 Internet 203.0.113.200:18376   10.20.0.5:8080        ET COMPROMISED Known Compromised or
-41 shown, 5 hidden (informational)  ? help  2 rules  3 sources  4 updates  5 suppress  6 settings  7 logs
+41 shown, 5 hidden (informational)  ? help  2 rules  3 sources  4 updates  5 suppress  6 settings  7 logs  8 cards  9 networ

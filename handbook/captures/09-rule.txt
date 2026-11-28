@@ -27,4 +27,4 @@ State on this router: enabled.
 
 
 
-46 shown  Esc back   d disable rule   s silence src   S silence dest
+46 shown  Esc back   d disable rule   s/S silence   n/N network

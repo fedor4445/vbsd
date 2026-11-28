@@ -27,4 +27,4 @@ No entries. Open an alert and press s (source) or S (destination) to silence its
 
 
 
-0 entries  x remove   R reload   1 alerts   2 rules   4 updates
+0 entries  Esc back   x remove   R reload   1 alerts   2 rules   4 updates

@@ -27,4 +27,4 @@ DROP                    2 2400001   on  ET DROP Spamhaus DROP Listed Traffic Inb
 
 
 
-1,116 rules, 460 disabled  / search   s state   c clear   d disable   e enable   Enter rule   1 alerts   3 sources
+1,116 rules, 460 disabled  Esc back   / search   s state   c clear   d disable   e enable   Enter rule   1 alerts   3 source

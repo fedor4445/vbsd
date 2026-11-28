@@ -145,24 +145,24 @@ pub fn draw(f: &mut Frame, app: &App) {
         Mode::Rules if app.browser.as_ref().is_some_and(|b| b.editing) => {
             "  typing a search: Enter keeps it, Esc drops it"
         }
-        Mode::Rules if app.can_change() => "  / search   s state   c clear   d disable   e enable   Enter rule   1 alerts   3 sources",
-        Mode::Rules => "  / search   s state   c clear   Enter rule   1 alerts   3 sources",
-        Mode::Sources if !app.can_change() => "  j k move   1 alerts   2 rules   4 updates   Esc back",
-        Mode::Sources => "  j k move   e switch on   d switch off   R refresh list   1 alerts   2 rules   Esc back",
-        Mode::Updates if app.can_change() => "  U update now   R reload   1 alerts   2 rules   3 sources",
-        Mode::Updates => "  R reload   1 alerts   2 rules   3 sources",
-        Mode::Thresholds if !app.can_change() => "  R reload   1 alerts   2 rules   4 updates",
-        Mode::Thresholds => "  x remove   R reload   1 alerts   2 rules   4 updates",
-        Mode::Settings => "  R reload   1 alerts   2 rules   4 updates   7 logs   8 cards   9 networks",
-        Mode::Cards if app.can_change() => "  j k move   Space switch   a apply   u undo   r restart   x stop   R reload   1 alerts",
-        Mode::Cards => "  j k move   R reload   1 alerts   2 rules",
-        Mode::Home if app.can_change() => "  j k move   Space switch   a apply   u undo   r restart   R reload   1 alerts",
-        Mode::Home => "  j k move   R reload   1 alerts   2 rules",
-        Mode::Profiles if app.can_change() => "  j k move   Enter work on it   a add   d remove   r start/restart   x stop   R reload",
-        Mode::Profiles => "  j k move   R reload   1 alerts   2 rules",
+        Mode::Rules if app.can_change() => "  Esc back   / search   s state   c clear   d disable   e enable   Enter rule   1 alerts   3 sources",
+        Mode::Rules => "  Esc back   / search   s state   c clear   Enter rule   1 alerts   3 sources",
+        Mode::Sources if !app.can_change() => "  Esc back   j k move   1 alerts   2 rules   4 updates",
+        Mode::Sources => "  Esc back   j k move   e switch on   d switch off   R refresh list   1 alerts   2 rules",
+        Mode::Updates if app.can_change() => "  Esc back   U update now   R reload   1 alerts   2 rules   3 sources",
+        Mode::Updates => "  Esc back   R reload   1 alerts   2 rules   3 sources",
+        Mode::Thresholds if !app.can_change() => "  Esc back   R reload   1 alerts   2 rules   4 updates",
+        Mode::Thresholds => "  Esc back   x remove   R reload   1 alerts   2 rules   4 updates",
+        Mode::Settings => "  Esc back   R reload   1 alerts   2 rules   4 updates   7 logs   8 cards   9 networks",
+        Mode::Cards if app.can_change() => "  Esc back   j k move   Space switch   a apply   u undo   r restart   x stop   R reload   1 alerts",
+        Mode::Cards => "  Esc back   j k move   R reload   1 alerts   2 rules",
+        Mode::Home if app.can_change() => "  Esc back   j k move   Space switch   a apply   u undo   r restart   R reload   1 alerts",
+        Mode::Home => "  Esc back   j k move   R reload   1 alerts   2 rules",
+        Mode::Profiles if app.can_change() => "  Esc back   j k move   Enter work on it   a add   d remove   r start/restart   x stop   R reload",
+        Mode::Profiles => "  Esc back   j k move   R reload   1 alerts   2 rules",
         Mode::ProfileName => "  type a name   Enter continue   Esc cancel",
         Mode::ProfileCards => "  j k move   Space choose   Enter continue   Esc cancel",
-        Mode::Logs => "  Tab next log   R reload   G end   1 alerts   6 settings",
+        Mode::Logs => "  Esc back   Tab next log   R reload   G end   1 alerts   6 settings",
         Mode::Confirm => "  y confirm   Esc cancel",
         Mode::KeyEntry => "  type the code   Tab next field   Enter continue   Esc cancel",
         Mode::Working => "  working: do not close this window",
@@ -1085,7 +1085,7 @@ fn draw_help(f: &mut Frame, app: &App, area: Rect) {
         ("PgUp PgDn", "move 20 rows"),
         ("j k, PgUp PgDn, g G", "scroll (detail, rule, raw, help)"),
         ("Enter", "alert detail"),
-        ("Esc", "back to the list"),
+        ("Esc", "back to the previous screen"),
         ("i", "show / hide informational alerts (shown dimmed)"),
         ("(colors)", "the signature has one color per rule; red = blocked, yellow = major"),
         ("[ ]", "older / newer day"),
@@ -1689,12 +1689,13 @@ mod tests {
         key(&mut a, 'G');
         render(&a, 60, 10);
         press(&mut a, KeyCode::Esc);
-        press(&mut a, KeyCode::Enter);
-        assert!(first_line(&a, 60, 10).starts_with("Signature"));
-        key(&mut a, 'G');
-        render(&a, 60, 10);
+        assert_eq!(a.mode, Mode::Detail);
+        assert!(!first_line(&a, 60, 10).starts_with("Signature"), "Esc goes back to the detail where it was left");
         press(&mut a, KeyCode::Esc);
         press(&mut a, KeyCode::Enter);
+        assert!(first_line(&a, 60, 10).starts_with("Signature"), "opened again, it starts at the top");
+        key(&mut a, 'G');
+        render(&a, 60, 10);
         key(&mut a, 'w');
         assert_eq!(first_line(&a, 60, 10), "{");
     }
@@ -2878,7 +2879,18 @@ alert tcp any any -> any any (msg:\"ET INFO plain thing\"; sid:2000003; rev:1;)
         key(&mut a, '7');
         assert_eq!(a.mode, Mode::Logs);
         press(&mut a, KeyCode::Esc);
+        assert_eq!(a.mode, Mode::Settings, "Esc goes back one screen");
+        press(&mut a, KeyCode::Esc);
+        assert_eq!(a.mode, Mode::Logs);
+        press(&mut a, KeyCode::Esc);
         assert_eq!(a.mode, Mode::List);
+        press(&mut a, KeyCode::Esc);
+        assert_eq!(a.mode, Mode::List, "the alert list is the first screen");
+        key(&mut a, '6');
+        key(&mut a, '7');
+        key(&mut a, '1');
+        press(&mut a, KeyCode::Esc);
+        assert_eq!(a.mode, Mode::List, "1 goes home and forgets the way there");
     }
 
     #[test]
@@ -3498,5 +3510,14 @@ alert tcp any any -> any any (msg:\"ET INFO plain thing\"; sid:2000003; rev:1;)
         assert_eq!(a.mode, Mode::List);
         let s = screen(&a, 120, 12);
         assert!(s.contains("8 cards"), "{s}");
+    }
+
+    #[test]
+    fn every_screen_but_the_alert_list_says_esc_goes_back() {
+        for m in [Mode::Detail, Mode::Rule, Mode::Raw, Mode::Help, Mode::Rules, Mode::RuleInfo, Mode::Sources, Mode::Updates, Mode::Thresholds, Mode::Settings, Mode::Cards, Mode::Home, Mode::Profiles, Mode::Logs] {
+            let f = footer(&mode_app(m), 220, 12);
+            assert!(f.contains("Esc back"), "{m:?}: {f}");
+        }
+        assert!(!footer(&mode_app(Mode::List), 220, 12).contains("Esc back"));
     }
 }

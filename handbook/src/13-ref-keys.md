@@ -64,7 +64,8 @@ seen device, `e` change, `d` remove, `t` tidy-up, `w` wake a device, `S` setup, 
 
 ## vbsd-ids
 
-Screens by number (`1` alerts, `2` rules, `3` sources, `4` updates, `5` suppress, `6` settings, `7` logs, `8` cards Suricata captures on, `9` networks that count as home, `0` extra Suricata instances); the
+`Esc` goes back to the screen you came from, one step at a time, up to the alert list; `1` jumps straight to the
+alert list. Screens by number (`1` alerts, `2` rules, `3` sources, `4` updates, `5` suppress, `6` settings, `7` logs, `8` cards Suricata captures on, `9` networks that count as home, `0` extra Suricata instances); the
 footer of each screen lists its keys: search, `d` and `e` to disable and enable a rule, `s` to silence an alert's
 rule for one host (source) and `S` for the destination, `n` and `N` for the whole network of the source or destination, `U` to update the rules now, `R` to reload Suricata. On the cards screen (`8`): `Space` switches a card, `a` applies, `u` undoes, `r` restarts Suricata, `x` stops it. On the networks screen (`9`): `Space` ticks a network, `a` applies, `u` undoes, `r` restarts Suricata. On the instances screen (`0`): Enter works on that instance, `a` adds a profile, `d` removes it, `r` starts or restarts it, `x` stops it.
 

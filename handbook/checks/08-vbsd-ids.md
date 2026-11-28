@@ -1,6 +1,7 @@
 # 08 vbsd-ids
 - [x] Alert screens: tools/ids-captures.sh on the VM: real current vbsd-ids --local with the stand-in sudo from suritui-demo (made-up alerts, documentation ranges). Rules browser and Settings read the VM's own Suricata files. The chapter says so.
 - [x] Keys: footer/help captures 09-list, 09-help, 09-rules-search; README "Screens and keys".
+- [x] Esc goes back one screen (0.1.1, 2026-11-28): unit tests in input.rs/ui.rs (rule/raw back to the detail, numbered screens step back, 1 starts over, every screen but the list shows "Esc back"); all 09-* captures retaken on the VM with the 0.1.1 build.
 - [x] Disable flow (lock, scratch build, compare >25 flips refused, backup, live reload, rollback): README "Local mode"; confirm screen capture 09-disable (opened and cancelled; never applied).
 - [x] Silence writes a suppress line marked as the tool's: threshold.rs marker.
 - [x] Remote mode read-only, commands live/day K only: README Security notes.

@@ -27,4 +27,4 @@ TA_ABUSED_SERVICES      1 15:52:18 Devices  10.20.30.12:2830      198.51.100.41:
                           08:07:57 Internet 203.0.113.58:54208    10.20.0.5:5060        ET CINS Active Threat Intelligence P
                           07:54:00 Internet 203.0.113.31:36517    10.20.0.5:445         ET SHELLCODE Rothenburg Shellcode
                           06:39:48 Internet 203.0.113.31:25057    10.20.0.5:22          ET DROP Spamhaus DROP Listed Traffic
-46 shown  ? help  2 rules  3 sources  4 updates  5 suppress  6 settings  7 logs
+46 shown  ? help  2 rules  3 sources  4 updates  5 suppress  6 settings  7 logs  8 cards  9 networks

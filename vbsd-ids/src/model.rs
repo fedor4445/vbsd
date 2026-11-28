@@ -56,7 +56,16 @@ pub enum Mode {
     Done,
 }
 
+/// How many screens Esc can walk back through.
+const HISTORY_MAX: usize = 32;
+
 impl Mode {
+    /// A screen of its own, as opposed to a step inside a change (a question, a form, the helper at
+    /// work, its result): only screens are remembered for Esc.
+    pub fn is_screen(self) -> bool {
+        !matches!(self, Mode::Confirm | Mode::Working | Mode::Done | Mode::KeyEntry | Mode::ProfileName | Mode::ProfileCards)
+    }
+
     /// Screens that scroll (all drawn with `scroll_screen` in ui.rs).
     pub fn scrolls(self) -> bool {
         matches!(
@@ -155,6 +164,8 @@ pub struct App {
     pub logs: Vec<String>,
     pub log_idx: usize,
     after_done: Mode,
+    /// The screens behind this one, newest last: Esc goes back to the last. Emptied on the alert list.
+    history: Vec<(Mode, Scroll)>,
     /// A finished job delivered the source lists; `dismiss_outcome` need not fetch them again.
     sources_ready: bool,
     cache: HashMap<Range, Loaded>,
@@ -212,6 +223,7 @@ impl App {
             logs: Vec::new(),
             log_idx: 0,
             after_done: Mode::Rules,
+            history: Vec::new(),
             sources_ready: false,
             cache: HashMap::new(),
             mode: Mode::List,
@@ -1398,12 +1410,34 @@ impl App {
 
     /// Change screen; the scroll position goes back to the top.
     pub fn set_mode(&mut self, mode: Mode) {
+        if mode == Mode::List {
+            self.history.clear();
+        } else if mode != self.mode && self.mode.is_screen() && mode.is_screen() {
+            if self.history.len() == HISTORY_MAX {
+                self.history.remove(0);
+            }
+            self.history.push((self.mode, self.scroll));
+        }
         self.mode = mode;
         self.scroll = Scroll {
             mode,
             selected: self.selected,
             top: 0,
         };
+    }
+
+    /// Esc: back to the screen this one was opened from, where it was left; from the alert list, nothing.
+    pub fn go_back(&mut self) {
+        while let Some((m, sc)) = self.history.pop() {
+            if m != self.mode {
+                self.mode = m;
+                self.scroll = sc;
+                return;
+            }
+        }
+        if self.mode != Mode::List {
+            self.set_mode(Mode::List);
+        }
     }
 
     /// (content, viewport) of the last draw, if it was for the current screen.

@@ -5,7 +5,7 @@ g G, Home End        first / last row
 PgUp PgDn            move 20 rows
 j k, PgUp PgDn, g G  scroll (detail, rule, raw, help)
 Enter                alert detail
-Esc                  back to the list
+Esc                  back to the previous screen
 i                    show / hide informational alerts (shown dimmed)
 (colors)             the signature has one color per rule; red = blocked, yellow = major
 [ ]                  older / newer day
@@ -17,15 +17,14 @@ U                    updates screen: update the rules now (router)
 s / S                alert screens: silence the rule for this source / destination
 n / N                alert screens: silence the rule for the whole router network of the source / destination
 5, x                 suppress list; x removes the highlighted entry
-6 / 7 / 8 / 9 / 0    settings (read-only) / logs (Tab: next log) / cards Suricata captures on / networks (HOME_NET) / instances (profiles)
+6 / 7 / 8 / 9 / 0    settings (read-only) / logs (Tab: next log) / cards Suricata captures on / networks (HOME_NET) / instan
+ces (profiles)
 d / e                disable / enable a rule: rules list, rule screen; d on an alert (router)
 3, j k, e / d        sources: move, switch on (e; asks for a code if needed) / off (d); R refreshes the list
 y                    confirm a change (Esc cancels)
 / s c                rules: search / state filter / clear
 ?                    this help
 q, Ctrl-C            quit
-
-
 
 
 46 shown  Esc back

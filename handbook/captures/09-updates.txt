@@ -27,4 +27,4 @@ Update running now: no
 
 
 
-updates and status  U update now   R reload   1 alerts   2 rules   3 sources
+updates and status  Esc back   U update now   R reload   1 alerts   2 rules   3 sources

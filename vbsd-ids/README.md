@@ -436,15 +436,16 @@ rule's created and updated dates; missing fields show `-`.
 |-----|--------|
 | `r` | rule text |
 | `w` | raw JSON |
-| `Esc` | back to the list |
+| `Esc` | back to the previous screen |
 | `j` `k`, Down Up | scroll one line |
 | PageUp / PageDown | scroll about one page |
 | `g` / Home, `G` / End | jump to the top / bottom |
 
 The detail and raw JSON screens scroll with the keys above (long lines are
 wrapped). When the text does not fit, the bottom line shows the visible range,
-for example `lines 5-22 of 41`. The position goes back to the top whenever you
-change screen.
+for example `lines 5-22 of 41`. A screen you open starts at the top; `Esc` goes
+back to the screen you came from, where you left it, one step at a time up to
+the alert list (`1` jumps straight there).
 
 **Rule** (`r` from the detail): the full rule looked up by SID in the local
 copy of ET Open. Limits you should know: it is the copy on the machine running
@@ -452,10 +453,10 @@ vbsd-ids, not the router's own rules file; if its `rev` differs from the alert's
 a warning says so; and whether the rule is enabled or disabled on the router is
 not known (the screen says this). If the SID is not found (a local rule or one
 removed upstream) or the rules are not installed, the screen says that. `Esc`
-goes back to the list.
+goes back to the detail.
 
 **Raw JSON** (`w` from the detail): the alert event, pretty-printed. `Esc` goes
-back to the list.
+back to the detail.
 
 Keys that change what the list shows (categories, days, `i`, `R`, selection)
 work only on the list screen. Toggling `i`, changing category or day, or
